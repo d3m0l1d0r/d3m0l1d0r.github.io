@@ -1,4 +1,7 @@
+import {setupDrawer} from "./menus.js";
+import themeScript from "./theme.js" with {type:"text"};
 import {hexControl} from "./hex-color.js";
+import styles from "./style.css" with {type:"text"};
 import design from "./design.css" with {type:"text"};
 import trackHTML from "./readtrack.html" with { type: "text" };
 import adapter from "./tracker.js" with { type: "text" };
@@ -10,8 +13,8 @@ const frame = $("#rt-frame");
 $("#tracker").showModal();
 
 export const trackerReady = new Promise((resolve) => {
-  frame.addEventListener("load", () => { resolve(); if(location.hash === "#biblioteca") frame.contentDocument.querySelector('[data-nav="lib"]')?.click(); }, { once: true });
-  frame.srcdoc = trackHTML.replace("</head>",()=>"<style>"+design+"</style></head>").replace("/*NAV_ICONS*/{}",()=>JSON.stringify(APP_ICONS)).replace(
+  frame.addEventListener("load", () => { setupDrawer(frame.contentDocument); resolve(); if(location.hash === "#biblioteca") frame.contentDocument.querySelector('[data-nav="lib"]')?.click(); }, { once: true });
+  frame.srcdoc = trackHTML.replace('<script src="src/theme.js"></script>',()=>"<script>"+themeScript+"</script>").replace("</head>",()=>"<style>"+styles.split("/* Dashboard components */")[1].split("/* Shared components */")[0]+design+styles.split("/* Shared components */")[1]+"</style></head>").replace("/*NAV_ICONS*/{}",()=>JSON.stringify(APP_ICONS)).replace(
     "</body>",
     () => "<script>" + adapter + "</script></body>",
   );

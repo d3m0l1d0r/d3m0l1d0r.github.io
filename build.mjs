@@ -7,7 +7,7 @@ for (const dir of ["cmaps", "standard_fonts"]) {
     if (/\.(bcmap|ttf|pfb)$/.test(name))
       assets[name] = (await fs.readFile(base + name)).toString("base64");
 }
-await fs.writeFile("assets.json", JSON.stringify(assets));
+await fs.writeFile("src/assets.json", JSON.stringify(assets));
 const names={write:"type",outline:"list-tree",savePdf:"save",exit:"minimize-2",sun:"sun",moon:"moon",search:"search",bubble:"message-square-text",trash:"trash-2",eye:"eye",book:"book-open",folder:"folder-open",file:"file-text",left:"chevron-left",right:"chevron-right",minus:"minus",plus:"plus",panel:"panel-right",marker:"highlighter",close:"x",disk:"hard-drive",check:"check",note:"bookmark",reader:"book-open",dash:"layout-dashboard",lib:"library",read:"timer",goals:"flag",stats:"chart-column",hist:"calendar-days",set:"settings",more:"ellipsis"};
 const icons={};
 for(const [key,name] of Object.entries(names)){
@@ -17,7 +17,7 @@ for(const [key,name] of Object.entries(names)){
 const js = (
   await build({
     define:{APP_ICONS:JSON.stringify(icons)},
-    entryPoints: ["boot.ts"],
+    entryPoints: ["src/boot.ts"],
     bundle: true,
     format: "iife",
     minify: true,
@@ -26,9 +26,15 @@ const js = (
     logLevel: "silent",
   })
 ).outputFiles[0].text;
-const css = (await Promise.all(["style","design"].map(name=>fs.readFile(""+name+".css","utf8")))).join("\n");
-let html = await fs.readFile("template.html", "utf8");
+const tokens = await fs.readFile("src/design.css","utf8");
+const components = await fs.readFile("src/style.css","utf8");
+const reader = components.split("/* Dashboard components */")[0];
+const shared = components.split("/* Shared components */")[1];
+const css = [tokens,reader,shared].join("\n");
+let html = await fs.readFile("src/template.html", "utf8");
+const theme = await fs.readFile("src/theme.js","utf8");
 html = html
+  .replace('<script src="src/theme.js"></script>',()=>"<script>"+theme+"</script>")
   .replace("/*STYLE*/", () => css)
   .replace("/*APP*/", () => js.replace(/<\/script/gi, "<\\/script"));
 

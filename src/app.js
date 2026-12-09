@@ -65,7 +65,7 @@ function notice(text) {
 let commentsOnly = false;
 function panel(open, comments = false) {
   commentsOnly = comments;
-  $(".asidehead h1").textContent = comments ? "Comentários" : "Destaques";
+  $(".asidehead h2").textContent = comments ? "Comentários" : "Destaques";
   $(".pick").hidden = comments;
   notes();
   aside.hidden = !open;
@@ -79,7 +79,7 @@ $("#toggle").onclick=()=>navMenu(true);
 $("#highlights-tab").onclick=()=>{panel(true);navMenu(false)};
 navPopup.addEventListener("click",()=>navMenu(false));
 document.addEventListener("pointerdown",e=>{if(!navWrap.contains(e.target))navMenu(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")navMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!navPopup.hidden){navMenu(false);$("#toggle").focus()}});
 $("#close").onclick = () => panel(false);
 panel(false);navMenu(false);
 function markerMode(active) {
@@ -347,13 +347,6 @@ trackerReady.then(() => {
   if (!api) return;
   api.inspect = inspectAttachment;
   api.encode = base64File;
-  api.onTheme = (theme) => {
-    document.documentElement.classList.toggle("all-black",theme.bg==="#000000");
-    const style = document.documentElement.style;
-    for (const [k, v] of Object.entries(theme))
-      style.setProperty("--rt-" + k, v);
-  };
-  api.syncTheme();
   api.onRead = (book, held, outside) => {
     const same = book.pdfKey === id;
     const file = same ? activeFile : held || attachedFile(book);
@@ -546,3 +539,5 @@ function updateReadingDates(){
 setInterval(updateReadingDates,1000);
 
 const resetFind=setupFind(()=>({doc,id,page,show}));
+
+$("#menu-search").onclick = () => { $("#options").hidden=true; $("#more").setAttribute("aria-expanded","false"); $("#find-open").click(); };
