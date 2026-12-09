@@ -635,7 +635,7 @@ ${calSel ? `<div style="margin-top:10px"><b>${calSel.split('-').reverse().join('
           h = S.sessions
             .filter((x) => x.startTime >= rs && x.startTime <= rend() && (!hb || x.bookId === hb))
             .sort((x, y) => y.startTime - x.startTime);
-        return `<h2>Histórico</h2>${calHTML()}${vGoals()}<details id="session-history"><summary>Histórico de sessões</summary><div class="row"><label class="sr-only" for="rg">Período</label><select id="rg">${Object.entries(RG)
+        return `<h2>Histórico</h2>${hb && findItem(hb) ? bTail(findItem(hb)) : ""}${calHTML()}${vGoals()}<details id="session-history"><summary>Histórico de sessões</summary><div class="row"><label class="sr-only" for="rg">Período</label><select id="rg">${Object.entries(RG)
           .map(([k, v]) => `<option value="${k}"${range == k ? ' selected' : ''}>${v}</option>`)
           .join(
             '',
@@ -704,8 +704,8 @@ ${calSel ? `<div style="margin-top:10px"><b>${calSel.split('-').reverse().join('
       function bTail(book) {
         const items = book.pdfKey ? parent.readTrackHighlights(book.pdfKey) : [];
         const rows = items.slice().sort((a,b)=>a.page-b.page || a.rects[0][1]-b.rects[0][1]).map(note =>
-          `<li><small>Página ${esc(String(note.page))}</small><blockquote>${esc(note.text)}</blockquote>${note.comment ? `<p>${esc(note.comment)}</p>` : ''}</li>`);
-        return `<section class="book-highlights"><h3>Destaques e comentários</h3>${rows.length ? '<ol>'+rows.join('')+'</ol>' : '<p class="mu">Nenhum destaque neste documento.</p>'}</section>`;
+          `<tr><td><small>Página ${esc(String(note.page))}</small><blockquote>${esc(note.text)}</blockquote></td><td>${esc(note.comment || "—")}</td></tr>`);
+        return `<section class="book-highlights"><h3>Destaques e comentários</h3>${rows.length ? '<table><thead><tr><th scope="col">Destaque</th><th scope="col">Comentário</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>' : '<p class="mu">Nenhum destaque neste documento.</p>'}</section>`;
       }
       function vBook() {
         const b = findItem(ob);

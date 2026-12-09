@@ -6,8 +6,17 @@ const actions = popup.querySelector(".quick-buttons");
 const colors = popup.querySelector(".quick-colors");
 const form = popup.querySelector("form");
 const field = form.querySelector("textarea");
-let current;
+let current, hideTimer;
+export function leaveHighlight() {
+  if (!current?.hover || hideTimer) return;
+  hideTimer=setTimeout(()=>{hideTimer=null;if(current?.hover && !popup.matches(":hover,:focus-within"))close()},300);
+}
+function stay(){clearTimeout(hideTimer);hideTimer=null;}
+popup.addEventListener("pointerenter",stay);
+popup.addEventListener("pointerleave",leaveHighlight);
+popup.addEventListener("click",()=>{if(current)current.hover=false;},true);
 function close() {
+  stay();
   popup.hidden = true;
   current = null;
 }
@@ -33,8 +42,10 @@ function apply(comment, color) {
     current.notice("Não foi possível salvar a alteração.");
   }
 }
-export function showActions(item, x, y, save, notice) {
-  current = { item, x, y, save, notice };
+export function showActions(item, x, y, save, notice, hover=false) {
+  if (hover && current && (!current.hover || current.item.id===item.id)){stay();return;}
+  stay();
+  current = { item, x, y, save, notice, hover };
   actions.hidden = false;
   colors.hidden = true;
   form.hidden = true;

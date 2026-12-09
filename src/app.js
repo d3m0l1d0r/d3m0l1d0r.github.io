@@ -6,7 +6,7 @@ import { icon } from "./icons.js";
 import { openPdf, renderPage } from "./reader.js";
 import { colorValue, palette, readSelection, paint } from "./annotations.js";
 import * as store from "./storage.js";
-import { showActions } from "./quick-actions.js";
+import { showActions, leaveHighlight } from "./quick-actions.js";
 import { editNote } from "./editor.js";
 import { continuous } from "./flow.js";
 import { setupOptions, trackerReady, tracker } from "./options.js";
@@ -436,7 +436,7 @@ function highlightActions(e) {
   )
     return;
   const paper = e.target.closest(".paper");
-  if (!paper) return;
+  if (!paper) return leaveHighlight();
   const box = paper.getBoundingClientRect(),
     x = (e.clientX - box.left) / box.width,
     y = (e.clientY - box.top) / box.height;
@@ -447,10 +447,12 @@ function highlightActions(e) {
         ([l, t, w, h]) => x >= l && x <= l + w && y >= t && y <= t + h,
       ),
   );
-  if (!item) return;
+  if (!item) return leaveHighlight();
   e.preventDefault();
-  showActions(item, e.clientX, e.clientY, saveChange(item), notice);
+  showActions(item, e.clientX, e.clientY, saveChange(item), notice, e.type === "pointermove");
 }
+reader.addEventListener("pointermove",e=>{if(e.pointerType==="mouse" && !e.buttons && getSelection().isCollapsed) highlightActions(e)});
+reader.addEventListener("pointerleave",leaveHighlight);
 reader.addEventListener("contextmenu", highlightActions);
 reader.addEventListener("click", highlightActions);
 reader.addEventListener("pointerup", (e) => {

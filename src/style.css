@@ -1871,4 +1871,10 @@ html:is([data-theme=all-black],[data-theme=midnight-slate],[data-theme=deep-fore
 .transfer-card button,.transfer-grid .card button{padding-inline:var(--space-3)}
 .transfer-grid h4{display:flex;align-items:center;gap:var(--unit)}
 .transfer-grid h4 svg{width:1.125rem;height:1.125rem}
-.reader-header #find-open{display:none}
+
+
+.book-highlights table{width:100%;table-layout:fixed;border-collapse:collapse}
+.book-highlights th,.book-highlights td{vertical-align:top;text-align:start;padding:.75rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.book-highlights th:first-child{width:55%}.book-highlights th{font-size:.875rem;color:var(--secondary)}
+.book-highlights blockquote{margin:.25rem 0}
+#quick-actions [hidden]{display:none}

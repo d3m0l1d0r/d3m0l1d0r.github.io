@@ -122,41 +122,6 @@ export function studyTools(current) {
 
   });
   $("#reader-settings").onclick=()=>present("PDF");
-  action("Comentários ao passar o mouse", (c) => {
-    const k = "hover." + c.id;
-    for (const value of ["Mostrar", "Mostrar até 100 caracteres", "Desativar"])
-      button(
-        result,
-        (read(k, "Mostrar") === value ? "Selecionado · " : "") + value,
-        () => {
-          put(k, value);
-          dialog.close();
-        },
-      );
-  });
-  $("#reader").addEventListener("mousemove", (e) => {
-    const el = e.target.closest(".paper");
-    const tip=$("#comment-tip");tip.hidden=true;
-    if (!el) return;
-    const c = current(),
-      mode = read("hover." + c.id, "Mostrar"),
-      box = el.getBoundingClientRect(),
-      x = (e.clientX - box.left) / box.width,
-      y = (e.clientY - box.top) / box.height;
-    const note = c.items.findLast(
-      (i) =>
-        i.page === +el.dataset.page &&
-        i.rects.some(
-          ([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h,
-        ),
-    );
-    tip.textContent =
-      mode === "Desativar" || $("#reader").classList.contains("hide-marks")
-        ? ""
-        : (note?.comment || "").slice(0, mode === "Mostrar" ? Infinity : 100);
-    if(tip.textContent){tip.style.setProperty("--annotation",colorValue(note.color));tip.hidden=false;tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,Math.max(8,e.clientX-16))+"px";tip.style.top=Math.max(6,e.clientY-tip.offsetHeight-12)+"px"}
-  });
-  for(const event of ["pointerleave","scroll","pointerdown","contextmenu"])$("#reader").addEventListener(event,()=>$("#comment-tip").hidden=true);
   action("Exportar Obsidian", (c) => {
     let text =
       "---\nsource: " + JSON.stringify(c.file.name) + "\ntype: estudo\n---\n";
