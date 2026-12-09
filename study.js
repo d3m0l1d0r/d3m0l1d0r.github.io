@@ -181,7 +181,7 @@ export function studyTools(current) {
     canvas.height = v.height;
     await p.render({ canvasContext: canvas.getContext("2d"), viewport: v })
       .promise;
-    const base = new URL("./ocr/", location.href).href;
+    const base = new URL("./", location.href).href;
     const worker = await createWorker("por", 1, {
       workerPath: base + "worker.min.js",
       corePath: base + "tesseract-core-lstm.wasm.js",

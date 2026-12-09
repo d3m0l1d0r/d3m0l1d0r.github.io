@@ -10,7 +10,7 @@ const frame = $("#rt-frame");
 $("#tracker").showModal();
 
 export const trackerReady = new Promise((resolve) => {
-  frame.addEventListener("load", () => resolve(), { once: true });
+  frame.addEventListener("load", () => { resolve(); if(location.hash === "#biblioteca") frame.contentDocument.querySelector('[data-nav="lib"]')?.click(); }, { once: true });
   frame.srcdoc = trackHTML.replace("</head>",()=>"<style>"+design+"</style></head>").replace("/*NAV_ICONS*/{}",()=>JSON.stringify(APP_ICONS)).replace(
     "</body>",
     () => "<script>" + adapter + "</script></body>",
