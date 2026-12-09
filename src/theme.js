@@ -9,6 +9,15 @@
   function apply(value) {
     const theme = themes.has(value) ? value : 'midnight-slate';
     document.documentElement.dataset.theme = theme;
+    const filter = document.getElementById('page-tones');
+    if (filter) {
+      const tokens = getComputedStyle(document.documentElement);
+      const channels = token => tokens.getPropertyValue(token).trim().slice(1).match(/../g).map(pair=>parseInt(pair,16)/255);
+      const ink = channels('--ink'), paper = channels('--ground');
+      [...filter.querySelector('feComponentTransfer').children].forEach((channel,i)=>{
+        channel.setAttribute('tableValues',ink[i]+' '+paper[i]);
+      });
+    }
     document.querySelectorAll('.theme-select').forEach(select => {
       if (!select.options.length) for (const [k,label] of themes) select.add(new Option(label,k));
       select.value = theme;

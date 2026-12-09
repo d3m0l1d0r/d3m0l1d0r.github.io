@@ -1,4 +1,3 @@
-import {hexControl} from "./hex-color.js";
 import { colorValue,palette } from "./annotations.js";
 import { icon } from "./icons.js";
 
@@ -60,7 +59,6 @@ popup.querySelector("#quick-color").onclick = () => {
     button.onclick = () => apply(undefined, name);
     colors.append(button);
   }
-  colors.append(hexControl(hex=>apply(undefined,hex),current.item.color.startsWith("#")?current.item.color:""));
   position();
   colors.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
 };

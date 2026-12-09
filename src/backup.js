@@ -41,7 +41,7 @@ async function save(notice) {
   }
 }
 export async function chooseBackup(notice) {
-  if (!window.showSaveFilePicker) return manual();
+  if (!window.showSaveFilePicker) { manual(); notice("Download do backup iniciado."); return; }
   try{handle = await showSaveFilePicker({ suggestedName: "knowledge-os.json" })}catch(e){if(e.name==="AbortError")return;return manual()}
   studyDB
     .transaction("settings", "readwrite")
@@ -49,6 +49,7 @@ export async function chooseBackup(notice) {
     .put(handle, "backup");
   dirty = true;
   await save(notice);
+  if (handle) notice("Arquivo de backup conectado.");
 }
 export function manual() {
   download(

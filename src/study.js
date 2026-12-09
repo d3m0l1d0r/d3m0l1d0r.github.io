@@ -50,6 +50,10 @@ export function studyTools(current) {
       const section=/Exportar|backup/i.test(name)?"Exportações":"PDF";
       b.hidden=section!==group||["Buscar","OCR da página","Sumário","Marcadores"].includes(name);
     }
+    if(group==="Exportações") for(const [name,b] of actions) {
+      if (/backup/i.test(name)) $("#export-backups").append(b);
+      else if (/Exportar/.test(name)) $("#export-documents").append(b);
+    }
     dialog.showModal();
   }
   window.addEventListener("study-settings",e=>present(e.detail));
@@ -117,10 +121,7 @@ export function studyTools(current) {
     for(const n of [...marks].sort((a,b)=>a-b)){const row=document.createElement("li");list.append(row);button(row,"Página "+n,()=>jump(c,n))}
 
   });
-  const appearance=$("#page-theme");
-  function applyTheme(){const night=read("night",false);document.body.classList.toggle("night",night);appearance.innerHTML=icon(night?"moon":"sun");appearance.title=night?"Página escura · mudar para clara":"Página clara · mudar para escura";appearance.setAttribute("aria-pressed",String(night))}
-  appearance.onclick=()=>{put("night",!read("night",false));applyTheme()};
-  applyTheme();
+  $("#reader-settings").onclick=()=>present("PDF");
   action("Comentários ao passar o mouse", (c) => {
     const k = "hover." + c.id;
     for (const value of ["Mostrar", "Mostrar até 100 caracteres", "Desativar"])
@@ -170,6 +171,7 @@ export function studyTools(current) {
         (n.comment || "") +
         "\n";
     download(c.file.name + ".md", text, "text/markdown");
+    line("Arquivo Markdown pronto para download.");
   });
   action("Exportar PDF destacado", savePdf);
   action("OCR da página", async (c) => {
@@ -197,13 +199,14 @@ export function studyTools(current) {
     }
   });
   action("Backup automático", () => chooseBackup(notice), false);
-  action("Baixar backup", manual, false);
+  action("Baixar backup", () => {manual();line("Download do backup iniciado.");}, false);
   action(
     "Restaurar backup",
     () => {
       const input = document.createElement("input");
       input.type = "file";
       input.accept = ".json";
+      input.setAttribute("aria-label","Selecionar backup JSON");
       result.append(input);
       input.onchange = async () => {
         try {

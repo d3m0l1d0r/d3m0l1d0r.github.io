@@ -36,7 +36,7 @@
        *   2. Timer / Pomodoro         T, tStart, tPause, tSkip, tick
        *   3. Telas                    vDash, vLib, vRead, vStats, vHist, vBook, vGoals, vSet
        *   4. Tema e renderização      applyTheme, render, go
-       *   5. Estante e mapa da semana shelf, cubby, spine, weekMap
+       *   5. Mapa da semana
        *   6. Dicas ao passar o mouse  elemento #tip e atributo data-tip
        *   7. Eventos e inicialização  cliques (data-act), formulários, importar/exportar
        */
@@ -377,11 +377,6 @@
         if (!RM && T && T.running) paintT();
         requestAnimationFrame(f);
       })();
-      const tickClk = () => {
-        const c = $('#clk');
-        if (c) c.textContent = new Date().toLocaleTimeString('pt-BR');
-      };
-      setInterval(tickClk, 1000);
       /* ---- Views ---- */
       const bcard = (
         b,
@@ -389,8 +384,8 @@
       ) => `<div class="card book${full ? ' full c' : ''}"><div class="cov">${b.cover ? `<img src="${b.cover}" alt="">` : b.kind === 'article' ? '' : ''}</div><div class="bi"><b><button data-act="${b.kind === 'article' ? 'opena' : 'open'}" data-id="${b.id}" style="cursor:pointer">${esc(b.title)}</button></b><div class="mu">${esc(b.author)}</div><div class="bar"><i style="width:${pct(b)}%"></i></div>
 <div class="mu">${pct(b)}% · ${full ? `<input class="pg" type="number" min="0" max="${b.totalPages}" value="${b.currentPage}" data-id="${b.id}">` : b.currentPage} / ${b.totalPages} pág.${full ? ' · ' + ST[b.status] : ''}</div>
 <div class="row"><button class="sm pri" data-act="go" data-id="${b.id}">${full ? 'Ler' : 'Continuar leitura'}</button>${full ? `<button class="sm" data-act="edit" data-id="${b.id}">Editar</button><button class="sm" data-act="hist" data-id="${b.id}">Histórico</button><button class="sm" data-act="del" data-id="${b.id}">Excluir</button>` : ''}</div></div></div>`;
-      const tile = (k, l) =>
-        `<div class="card tl"><div class="k">${k}</div><div class="mu">${l}</div></div>`;
+      const tile = (k, l, detail = "") =>
+        `<div class="card tl"><div class="mu">${l}</div><div class="k">${k}</div>${detail ? `<small>${detail}</small>` : ""}</div>`;
       // Visão geral
       function vDash(lastReading = "") {
         const a = agg(S.sessions),
@@ -433,7 +428,7 @@ ${lastReading}<h3>Continuar lendo</h3>${doing.length ? `<div class="bgrid">${doi
               `<button class="tb${lt === k ? ' on' : ''}" data-act="lt" data-id="${k}">${t}<span>${cnt[k]}</span></button>`,
           ).join(''),
           books = showB
-            ? `${lt === 'all' ? '<h3> Livros</h3>' : ''}<div class="row" style="margin-top:8px"><b data-tip="Em pé: na fila para ler.\nInclinado: lendo agora.\nDeitado: concluído.\nPasse o mouse sobre um livro para ver os detalhes.">Estante</b><button class="sm" data-act="shl">${S.set.shelf === 'escuro' ? 'Estante clara' : 'Estante escura'}</button><span class="mu hn">Em pé: na fila</span><span class="mu hn">Inclinado: lendo agora</span><span class="mu hn">Deitado: concluído</span></div><div id="sh" style="margin-top:8px">${shelf()}</div><h3>Lista de livros</h3><div id="bl" class="bgrid">${blist()}</div>`
+            ? `${lt === 'all' ? '<h3> Livros</h3>' : ''}<div id="bl" class="bgrid">${blist()}</div>`
             : '',
           arts = showA
             ? `${lt === 'all' ? '<h3> Artigos</h3>' : ''}<div id="al" class="arts">${alist()}</div>`
@@ -545,7 +540,7 @@ ${cdate()}<label class="sr-only" for="gp">Período da meta</label><select id="gp
           S.sessions.reduce((x, s) => x + s.pagesRead, 0),
           'Páginas acumuladas',
         )}${tile(fmtT(a.ms), 'Tempo no período')}${tile(a.n ? fmtT(a.ms / a.n) : '–', 'Tempo médio por sessão')}
-${tile(a.ms ? (a.p / (a.ms / 36e5)).toFixed(1) : '–', 'Páginas por hora')}${tile(a.n ? (a.p / a.n).toFixed(1) : '–', 'Páginas por sessão')}${tile((a.p / span).toFixed(1), 'Páginas por dia')}${tile(streak(), 'Dias consecutivos')}${tile(best ? best[1] + ' (' + best[0].split('-').reverse().join('/') + ')' : '–', 'Melhor dia')}${tile(a.c, 'Ciclos Pomodoro')}${tile(bestStreak(), 'Maior sequência')}${tile(S.goals.filter((g) => g.manual || gval(g) >= g.target).length, 'Metas concluídas')}</div>
+${tile(a.ms ? (a.p / (a.ms / 36e5)).toFixed(1) : '–', 'Páginas por hora')}${tile(a.n ? (a.p / a.n).toFixed(1) : '–', 'Páginas por sessão')}${tile((a.p / span).toFixed(1), 'Páginas por dia')}${tile(streak(), 'Dias consecutivos')}${tile(best ? best[1] : '–', 'Melhor dia', best ? 'páginas · '+best[0].split('-').reverse().join('/') : '')}${tile(a.c, 'Ciclos Pomodoro')}${tile(bestStreak(), 'Maior sequência')}${tile(S.goals.filter((g) => g.manual || gval(g) >= g.target).length, 'Metas concluídas')}</div>
 <h3>Páginas lidas</h3><div class="card">${chart(
           ks,
           ks.map((k) => pg[k] || 0),
@@ -706,20 +701,11 @@ ${calSel ? `<div style="margin-top:10px"><b>${calSel.split('-').reverse().join('
       }
       // Detalhe do livro
       // Anotações e lista de sessões (usadas na página do livro e na do artigo)
-      function bTail(b, ss) {
-        return `
-<h3 class="c">Anotações</h3><div class="card"><label class="sr-only" for="nt">Anotação</label><textarea id="nt" placeholder="Escreva uma anotação ou citação"></textarea><div class="row"><label class="sr-only" for="np">Página da anotação</label><input id="np" type="number" min="0" placeholder="Página" style="width:100px"><button class="pri" data-act="addn">Salvar anotação</button></div></div>
-<div style="display:grid;gap:8px;margin-top:10px">${
-          (b.notes || [])
-            .slice()
-            .reverse()
-            .map(
-              (n) =>
-                `<div class="card"><div class="mu">${new Date(n.at).toLocaleDateString('pt-BR')}${n.page ? ' · pág. ' + n.page : ''} <button class="sm" aria-label="Excluir nota" data-act="deln" data-id="${n.id}">×</button></div><div style="white-space:pre-wrap">${esc(n.text)}</div></div>`,
-            )
-            .join('') || '<span class="mu">Nenhuma anotação ainda.</span>'
-        }</div>
-`;
+      function bTail(book) {
+        const items = book.pdfKey ? parent.readTrackHighlights(book.pdfKey) : [];
+        const rows = items.slice().sort((a,b)=>a.page-b.page || a.rects[0][1]-b.rects[0][1]).map(note =>
+          `<li><small>Página ${esc(String(note.page))}</small><blockquote>${esc(note.text)}</blockquote>${note.comment ? `<p>${esc(note.comment)}</p>` : ''}</li>`);
+        return `<section class="book-highlights"><h3>Destaques e comentários</h3>${rows.length ? '<ol>'+rows.join('')+'</ol>' : '<p class="mu">Nenhum destaque neste documento.</p>'}</section>`;
       }
       function vBook() {
         const b = findItem(ob);
@@ -728,7 +714,7 @@ ${calSel ? `<div style="margin-top:10px"><b>${calSel.split('-').reverse().join('
             .filter((x) => x.bookId === b.id)
             .sort((x, y) => y.startTime - x.startTime),
           a = agg(ss);
-        return `<div class="row" style="margin:0 0 12px"><button class="sm" data-nav="lib">‹ Biblioteca</button></div>${bcard(b, true)}<div class="bst">${tile(a.p, 'Páginas em sessões')}${tile(fmtT(a.ms), 'Tempo de leitura')}${tile(a.n, 'Sessões')}${tile(esc(b.category || '–'), 'Categoria')}</div>${bTail(b, ss)}`;
+        return `<div class="row" style="margin:0 0 12px"><button class="sm" data-nav="lib">‹ Biblioteca</button></div>${bcard(b, true)}<div class="bst">${tile(a.p, 'Páginas em sessões')}${tile(fmtT(a.ms), 'Tempo de leitura')}${tile(a.n, 'Sessões')}${tile(esc(b.category || '–'), 'Categoria')}</div>${bTail(b)}`;
       }
 
       // Artigos (textos criados a partir de livros): cartão, formulário e página de leitura (a lista fica na Biblioteca)
@@ -782,7 +768,7 @@ ${a.summary ? `<p class="art-sum">${esc(a.summary)}</p>` : ''}
 <div class="mu">${pct(a)}% · <input class="pg" type="number" min="0" max="${a.totalPages}" value="${a.currentPage}" data-id="${a.id}"> / ${a.totalPages} pág.</div>
 <div class="row"><button class="sm pri" data-act="go" data-id="${a.id}">Ler</button><button class="sm" data-act="edita" data-id="${a.id}">Editar</button><button class="sm" data-act="hist" data-id="${a.id}">Histórico</button><button class="sm" data-act="del" data-id="${a.id}">Excluir</button></div></article>
 <div class="bst">${tile(g.p, 'Páginas em sessões')}${tile(fmtT(g.ms), 'Tempo de leitura')}${tile(g.n, 'Sessões')}${tile(esc(a.category || '–'), 'Categoria')}</div>
-${bTail(a, ss)}`;
+${bTail(a)}`;
       }
       function aform() {
         const b = editing
@@ -861,8 +847,7 @@ ${bTail(a, ss)}`;
         return `<h2>Configurações</h2><section class="card"><div class="row"><button data-tools="PDF">Configurações do PDF</button><button data-tools="Exportações">Exportações e backup</button></div></section>
 <h3>Aparência</h3><div class="card"><div class="srow"><span>Menu</span><div class="row" style="margin:0">${nv.map(([k, l]) => `<button class="sm${S.set.nav === k ? ' pri' : ''}" data-act="nv" data-id="${k}">${l}</button>`).join('')}</div></div>
 <div class="srow"><span>Modo foco</span><button class="sm" data-act="foc">Ativar</button></div></div>
-<h3 data-tip="Para guardar: exporte, copie o texto e salve em um arquivo .json.\nImportar substitui os dados atuais.">Dados (JSON)</h3><div class="card"><label class="sr-only" for="js">Dados de backup JSON</label><textarea id="js" placeholder="Clique em Exportar para gerar o JSON, ou cole aqui um backup para importar"></textarea><div class="row"><button data-act="exp">Exportar</button><button data-act="imp">Importar do texto</button><label class="sr-only" for="jf">Arquivo de backup JSON</label><input id="jf" type="file" accept=".json,application/json"><button class="sm" data-act="clr">Apagar tudo</button></div>
-<p class="mu hn">Para guardar: exporte, copie o texto e salve em um arquivo .json. Importar substitui os dados atuais.</p></div>`;
+<section class="transfer"><h3>Dados do ReadTrack</h3><div class="transfer-grid"><section class="card"><h4>${navIcons.file} Exportar dados</h4><button data-act="exp">Gerar JSON</button></section><section class="card"><h4>${navIcons.folder} Importar dados</h4><label for="jf">Arquivo JSON</label><input id="jf" type="file" accept=".json,application/json"></section></div><label for="js">JSON do ReadTrack</label><textarea id="js"></textarea><div class="row"><button data-act="imp">Importar texto</button><button class="button-destructive" data-act="clr">Apagar tudo</button></div><output id="transfer-status" role="status"></output></section>`;
       }
       const V = {
         dash: vDash,
@@ -881,7 +866,7 @@ ${bTail(a, ss)}`;
         window.refreshReadTrackTheme?.();
       }
       const hdr = () =>
-        `<div><h1 class="ht">${focus ? 'Modo foco' : PT[cur]}</h1><div class="mu">${new Date().toLocaleDateString('pt-BR', { dateStyle: 'full' })}</div></div><div id="clk" class="clk"></div><div class="row" style="margin:0;justify-content:flex-end">${focus ? '<button class="sm" data-act="foc">Sair do foco</button>' : ''}</div>`;
+        `<div><h1 class="ht">${focus ? 'Modo foco' : PT[cur]}</h1></div><div class="row" style="margin:0;justify-content:flex-end"><button data-command aria-label="Buscar ações" title="Buscar ações (Ctrl/Cmd K)">${navIcons.search}</button><button data-nav="set" aria-label="Configurações" title="Configurações">${navIcons.set}</button>${focus ? '<button class="sm" data-act="foc">Sair do foco</button>' : ''}</div>`;
       const navIcons=/*NAV_ICONS*/{};
       function render() {
         applyTheme();
@@ -900,8 +885,6 @@ ${bTail(a, ss)}`;
         const p = $('#pg');
         const expandedHistory=!!p.querySelector("#session-history[open]");
         p.innerHTML = focus ? vFocus() : V[cur]();
-        const hexSlot=p.querySelector('#theme-hex');
-        if(hexSlot)hexSlot.append(parent.readTrackHexControl(hex=>{S.set.ac=hex;save();render()},S.set.ac));
         if(expandedHistory && p.querySelector("#session-history"))p.querySelector("#session-history").open=true;
         const modalBox = $('#mdl');
         modalBox.innerHTML = modal ? bform() : '';
@@ -918,8 +901,6 @@ ${bTail(a, ss)}`;
           p.classList.add('sw');
           swp = false;
         }
-        window.pdfReader?.syncTheme?.();
-        tickClk();
         paintT();
       }
       const go = (p) => {
@@ -933,13 +914,6 @@ ${bTail(a, ss)}`;
         render();
         scrollTo(0, 0);
       };
-      /* ---- Estante por categorias ---- */
-      const hs = (s) => {
-          let h = 0;
-          for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-          return h;
-        },
-        catOf = (b) => (b.category || '').trim() || 'Sem categoria';
       const fl = () =>
         S.books.filter(
           (b) =>
@@ -949,67 +923,6 @@ ${bTail(a, ss)}`;
                 .toLowerCase()
                 .includes(q.toLowerCase())),
         );
-      const bTip = (b) =>
-        `${b.title}${b.author ? ' — ' + b.author : ''} · ${pct(b)}% · ${ST[b.status]}`;
-      const spW = (b) => Math.round(Math.min(32, Math.max(18, 12 + (b.totalPages || 200) / 26)));
-      function spine(b, o) {
-        const h = hs(b.id),
-          tip = esc(bTip(b)),
-          t = esc(b.title),
-          ex =
-            {
-              doing: 'Inclinado: você está lendo este livro.',
-              done: 'Deitado: livro concluído.',
-              paused: 'Em pé: livro pausado.',
-              dropped: 'Em pé e esmaecido: livro abandonado.',
-            }[b.status] || 'Em pé: na fila para ler.',
-          at = `data-act="open" data-id="${b.id}" data-tip="${tip}\n${ex}" aria-label="${tip}"`;
-        if (o === 'lie') {
-          const w = Math.round(Math.min(130, Math.max(86, 66 + (b.totalPages || 200) / 8)));
-          return `<button class="sp lb t${h % 4}" ${at} style="width:${w}px;height:${12 + (h % 4)}px;margin-left:${(h >> 3) % 9}px"><span>${t}</span></button>`;
-        }
-        const lean = o === 'lean',
-          ht = lean ? 112 + (h % 28) : 110 + (h % 40);
-        return `<button class="sp t${h % 4}${lean ? ' ln doing' : ''}${b.status === 'dropped' ? ' drp' : ''}" ${at} style="width:${spW(b)}px;height:${ht}px;${lean ? `--r:${10 + (h % 5)}deg;--p:${pct(b)}%` : ''}"><span>${t}</span></button>`;
-      }
-      function cubby(c) {
-        const L = c.l.slice().sort((a, b) => a.title.localeCompare(b.title, 'pt-BR')),
-          ln = L.filter((b) => b.status === 'doing'),
-          dn = L.filter((b) => b.status === 'done'),
-          st = L.filter((b) => b.status !== 'doing' && b.status !== 'done'),
-          u =
-            [...st, ...ln].reduce((a, b) => a + spW(b) + 2, 0) +
-            (ln.length ? 30 : 0) +
-            Math.ceil(dn.length / 5) * 140,
-          k = Math.min(12, Math.max(3, Math.ceil((u + 30) / 79)));
-        let stk = '';
-        for (let i = 0; i < dn.length; i += 5)
-          stk += `<div class="stk${i ? '' : ' f'}">${dn
-            .slice(i, i + 5)
-            .map((b) => spine(b, 'lie'))
-            .join('')}</div>`;
-        return `<div class="cb k${k}"><div class="cbi">${st.map((b) => spine(b, 'std')).join('')}${ln.length ? `<div class="lg">${ln.map((b) => spine(b, 'lean')).join('')}</div>` : ''}${stk}</div><div class="plk"><b>${esc(c.n)}</b><span>${L.length} ${L.length > 1 ? 'livros' : 'livro'}</span></div></div>`;
-      }
-      function shelf() {
-        const l = fl();
-        if (!S.books.length)
-          return '<div class="card mu">A estante está vazia. Adicione um livro e ele aparece aqui, na prateleira da sua categoria.</div>';
-        if (!l.length)
-          return '<div class="card mu">Nenhum livro encontrado. Ajuste a busca ou o filtro.</div>';
-        const m = new Map();
-        l.forEach((b) => {
-          const n = catOf(b),
-            k = n.toLowerCase();
-          if (!m.has(k)) m.set(k, { n, l: [] });
-          m.get(k).l.push(b);
-        });
-        const cs = [...m.values()].sort(
-          (a, b) =>
-            (a.n === 'Sem categoria') - (b.n === 'Sem categoria') ||
-            a.n.localeCompare(b.n, 'pt-BR'),
-        );
-        return `<div class="shelf${S.set.shelf === 'escuro' ? ' esc' : ''}">${cs.map(cubby).join('')}</div>`;
-      }
       /* ---- Mapa da semana ---- */
       function weekMap() {
         const D = 864e5,
@@ -1290,9 +1203,6 @@ ${base > 0 ? `<div class="mu hn" style="margin-top:8px">A linha pontilhada marca
             cw && calSel
               ? new Date(calSel + 'T00:00')
               : new Date(calM.getFullYear(), calM.getMonth(), cw ? calM.getDate() : 1);
-        } else if (a === 'shl') {
-          S.set.shelf = S.set.shelf === 'escuro' ? 'claro' : 'escuro';
-          save();
         } else if (a === 'wkd') {
           calSel = id;
           calM = new Date(id + 'T00:00');
@@ -1382,6 +1292,7 @@ ${base > 0 ? `<div class="mu hn" style="margin-top:8px">A linha pontilhada marca
             set: S.set,
           });
           x.select();
+          $("#transfer-status").textContent="JSON pronto para copiar.";
           return;
         } else if (a === 'imp') return impJ($('#js').value);
         render();
@@ -1390,6 +1301,7 @@ ${base > 0 ? `<div class="mu hn" style="margin-top:8px">A linha pontilhada marca
         try {
           const d = JSON.parse(txt);
           if (!Array.isArray(d.books) || !Array.isArray(d.sessions)) throw 0;
+          if (!confirm("Substituir os dados do ReadTrack pelos dados importados?")) return;
           S = {
             books: d.books,
             articles: Array.isArray(d.articles) ? d.articles : [],
@@ -1401,8 +1313,9 @@ ${base > 0 ? `<div class="mu hn" style="margin-top:8px">A linha pontilhada marca
           saveT();
           save();
           render();
+          $('#transfer-status').textContent='Dados importados.';
         } catch (e) {
-          alert('JSON inválido.');
+          $('#transfer-status').textContent='Arquivo JSON inválido.';
         }
       }
       document.addEventListener('change', async (e) => {
@@ -1492,7 +1405,6 @@ ${base > 0 ? `<div class="mu hn" style="margin-top:8px">A linha pontilhada marca
             if (e) e.innerHTML = h;
           };
           put('#bl', blist());
-          put('#sh', shelf());
           put('#al', alist());
         }
       });

@@ -1,7 +1,6 @@
 import { drawWriting, setupWriting } from "./page-writing.js";
 import { savePdf } from "./save-pdf.js";
 import { focusDock } from "./focus-dock.js";
-import {hexControl} from "./hex-color.js";
 import {setupFind} from "./find.js";
 import { icon } from "./icons.js";
 import { openPdf, renderPage } from "./reader.js";
@@ -112,8 +111,6 @@ function edit(item) {
   editNote(item, $("#name").textContent, colorValue(item.color), saveChange(item));
 }
 function colors() {
-  const custom=hexControl(hex=>{color=hex;markerMode(true);for(const el of $("#colors").children){el.setAttribute("aria-pressed","false");el.replaceChildren()}custom.style.setProperty("--chosen",hex)});
-  $("#colors").after(custom);
   for (const [name, value] of Object.entries(palette)) {
     const b = document.createElement("button");
     b.style.setProperty("--color", value);
@@ -122,7 +119,7 @@ function colors() {
     b.dataset.color = name;
     markerMode(true);
     b.onclick = () => {
-      custom.style.removeProperty("--chosen");color = name;
+      color = name;
       markerMode(true);
       for (const el of $("#colors").children) {
         const active = el === b;

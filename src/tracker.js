@@ -134,17 +134,6 @@ api.prepare = async (file, bookId) => {
   heldFiles.set(meta.pdfKey, file);
   return { ...meta, pdfData };
 };
-api.syncTheme = () => {
-  const style = document.documentElement.style;
-  api.onTheme?.(
-    Object.fromEntries(
-      ["bg", "card", "card2", "ac", "mu", "tx", "bd"].map((k) => [
-        k,
-        style.getPropertyValue("--" + k),
-      ]),
-    ),
-  );
-};
 function readingActions(book,pomodoro=false) {
   if(pomodoro)return book?.pdfKey?'<div class="row" style="justify-content:center"><button id="resume-pdf">Ler no Knowledge OS</button></div>':"";
   if (!book) return "";
