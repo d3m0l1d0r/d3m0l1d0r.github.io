@@ -3,7 +3,8 @@ import { savePdf } from "./save-pdf.js";
 import { focusDock } from "./focus-dock.js";
 import {setupFind} from "./find.js";
 import { icon } from "./icons.js";
-import { openPdf, renderPage } from "./reader.js";
+import {pageCache} from "./page-cache.js";
+import { openPdf } from "./reader.js";
 import { colorValue, palette, readSelection, paint } from "./annotations.js";
 import * as store from "./storage.js";
 import { showActions, leaveHighlight } from "./quick-actions.js";
@@ -191,6 +192,7 @@ function controls() {
   for (const id of ["prev","next","minus","plus"]) document.querySelector('[data-forward="'+id+'"]').disabled = $("#"+id).disabled;
   $("#position").textContent = "Página " + page + " de " + doc.numPages+" · "+Math.round(100*page/doc.numPages)+"%";
 }
+let cachedPages, cacheKey;
 async function show(n = page, rebuild = false) {
   if (!doc) return;
   n = Math.min(doc.numPages, Math.max(1, n));
@@ -201,6 +203,7 @@ async function show(n = page, rebuild = false) {
   flow?.destroy();
   flow = null;
   const ticket = ++revision;
+  const direction = n < page ? -1 : 1;
   position(n);
   const style = getComputedStyle(reader),
     space =
@@ -212,6 +215,7 @@ async function show(n = page, rebuild = false) {
       parseFloat(style.paddingTop) -
       parseFloat(style.paddingBottom);
   const fit = $("#fit").value;
+  const scale = zoom / 100;
   const widthFor = (ratio) =>
     Math.max(
       1,
@@ -220,13 +224,13 @@ async function show(n = page, rebuild = false) {
         : fit === "width"
           ? space
           : Math.min(740, space)) *
-        zoom) /
-        100,
+        scale),
     );
   try {
-    const viewport = (await doc.getPage(n)).getViewport({ scale: 1 });
-    if (ticket !== revision) return;
     if ($("#layout").value === "flow") {
+      cachedPages?.clear();cachedPages=null;
+      const viewport = (await doc.getPage(n)).getViewport({ scale: 1 });
+      if (ticket !== revision) return;
       flow = continuous(
         reader,
         doc,
@@ -242,16 +246,20 @@ async function show(n = page, rebuild = false) {
       );
       return await flow.jump(n);
     }
-    const el = await renderPage(
-      doc,
-      n,
-      widthFor(viewport.height / viewport.width),
-    );
+    const key = [space,height,fit,scale,devicePixelRatio].join("/");
+    if (!cachedPages || key !== cacheKey) {
+      cachedPages?.clear();
+      cachedPages = pageCache(doc,widthFor);
+      cacheKey = key;
+    }
+    cachedPages.select(n);
+    const el = await cachedPages.get(n);
     if (ticket !== revision) return;
     el.id = "paper";
     paintPage(el,n);
     reader.replaceChildren(el);
     reader.scrollTo(0, 0);
+    requestAnimationFrame(()=>{if(ticket===revision) cachedPages?.prepare(n,direction)});
     return el;
   } catch {
     if (ticket === revision) notice("Não foi possível renderizar esta página.");
@@ -277,6 +285,7 @@ async function open(data, name, ticket, isFile = true, expected = null) {
       tracker().finish(page);
     flow?.destroy();
     flow = null;
+    cachedPages?.clear();cachedPages=null;
     imported = isFile;
     reader.replaceChildren();
     activeFile = file;
