@@ -3936,6 +3936,7 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
           goals: 'Metas',
           set: 'Configura\xE7\xF5es',
           book: 'Livro',
+          bookhist: 'Hist\xF3rico do livro',
           artd: 'Artigo',
         },
         BG = {
@@ -4426,7 +4427,7 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
           h = S.sessions
             .filter((x) => x.startTime >= rs && x.startTime <= rend() && (!hb || x.bookId === hb))
             .sort((x, y) => y.startTime - x.startTime);
-        return \`<h2>Hist\xF3rico</h2>\${hb && findItem(hb) ? bTail(findItem(hb)) : ""}\${calHTML()}\${vGoals()}<details id="session-history"><summary>Hist\xF3rico de sess\xF5es</summary><div class="row"><label class="sr-only" for="rg">Per\xEDodo</label><select id="rg">\${Object.entries(RG)
+        return \`<h2>Hist\xF3rico</h2>\${calHTML()}\${vGoals()}<details id="session-history"><summary>Hist\xF3rico de sess\xF5es</summary><div class="row"><label class="sr-only" for="rg">Per\xEDodo</label><select id="rg">\${Object.entries(RG)
           .map(([k, v]) => \`<option value="\${k}"\${range == k ? ' selected' : ''}>\${v}</option>\`)
           .join(
             '',
@@ -4497,6 +4498,16 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
         const rows = items.slice().sort((a,b)=>a.page-b.page || a.rects[0][1]-b.rects[0][1]).map(note =>
           \`<tr><td>P\xE1gina \${esc(String(note.page))}</td><td><blockquote>\${esc(note.text)}</blockquote></td><td>\${esc(note.comment || "\u2014")}</td></tr>\`);
         return \`<section class="book-highlights"><h3>Destaques e coment\xE1rios</h3>\${rows.length ? '<table><thead><tr><th scope="col">Refer\xEAncia</th><th scope="col">Destaque</th><th scope="col">Coment\xE1rio</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>' : '<p class="mu">Nenhum destaque neste documento.</p>'}</section>\`;
+      }
+      function vBookHistory() {
+        const book = findItem(ob);
+        if (!book) return vLib();
+        const sessions = S.sessions.filter(session=>session.bookId===book.id)
+          .sort((a,b)=>b.startTime-a.startTime);
+        return \`<div class="row"><button data-act="\${book.kind==='article'?'opena':'open'}" data-id="\${esc(book.id)}">Voltar ao documento</button></div>
+          <h2>\${esc(book.title)}</h2>\${bTail(book)}
+          <details id="session-history"><summary>Sess\xF5es deste documento</summary>
+          \${sessions.map(session=>\`<div class="card"><time>\${new Date(session.startTime).toLocaleString('pt-BR')}</time><p>P\xE1ginas \${session.startPage}\u2013\${session.endPage} \xB7 \${fmtT(session.duration)}</p></div>\`).join('') || '<p class="mu">Nenhuma sess\xE3o registrada para este documento.</p>'}</details>\`;
       }
       function vBook() {
         const b = findItem(ob);
@@ -4648,6 +4659,7 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
         stats: vStats,
         hist: vHist,
         book: vBook,
+        bookhist: vBookHistory,
         artd: vArt,
         goals: vGoals,
         set: vSet,
@@ -4667,7 +4679,7 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
         $('#nv').innerHTML =
           NAV.map(
             ([k, i, l]) =>
-              \`<a href="#\${k}" data-nav="\${k}" title="\${l}" class="\${cur === k || (cur === 'pomo' && k === 'read') || (cur === 'book' && k === 'lib') || (cur === 'artd' && k === 'lib') ? 'on' : ''}">\${navIcons[k]}<span class="lb">\${l}</span></a>\`,
+              \`<a href="#\${k}" data-nav="\${k}" title="\${l}" class="\${cur === k || (cur === 'pomo' && k === 'read') || (['book','bookhist'].includes(cur) && k === 'lib') || (cur === 'artd' && k === 'lib') ? 'on' : ''}">\${navIcons[k]}<span class="lb">\${l}</span></a>\`,
           ).join('');
         $('#hd').innerHTML = hdr();
         window.refreshReadTrackTheme?.();
@@ -4922,9 +4934,8 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
           sel = id;
           return go('read');
         } else if (a === 'hist') {
-          hb = id;
-          range = 'all';
-          return go('hist');
+          ob = id;
+          return go('bookhist');
         } else if (a === 'start') {
           const v = $('#bk').value;
           if (v) {

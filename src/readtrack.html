@@ -145,6 +145,7 @@
           goals: 'Metas',
           set: 'Configurações',
           book: 'Livro',
+          bookhist: 'Histórico do livro',
           artd: 'Artigo',
         },
         BG = {
@@ -635,7 +636,7 @@ ${calSel ? `<div style="margin-top:10px"><b>${calSel.split('-').reverse().join('
           h = S.sessions
             .filter((x) => x.startTime >= rs && x.startTime <= rend() && (!hb || x.bookId === hb))
             .sort((x, y) => y.startTime - x.startTime);
-        return `<h2>Histórico</h2>${hb && findItem(hb) ? bTail(findItem(hb)) : ""}${calHTML()}${vGoals()}<details id="session-history"><summary>Histórico de sessões</summary><div class="row"><label class="sr-only" for="rg">Período</label><select id="rg">${Object.entries(RG)
+        return `<h2>Histórico</h2>${calHTML()}${vGoals()}<details id="session-history"><summary>Histórico de sessões</summary><div class="row"><label class="sr-only" for="rg">Período</label><select id="rg">${Object.entries(RG)
           .map(([k, v]) => `<option value="${k}"${range == k ? ' selected' : ''}>${v}</option>`)
           .join(
             '',
@@ -706,6 +707,16 @@ ${calSel ? `<div style="margin-top:10px"><b>${calSel.split('-').reverse().join('
         const rows = items.slice().sort((a,b)=>a.page-b.page || a.rects[0][1]-b.rects[0][1]).map(note =>
           `<tr><td>Página ${esc(String(note.page))}</td><td><blockquote>${esc(note.text)}</blockquote></td><td>${esc(note.comment || "—")}</td></tr>`);
         return `<section class="book-highlights"><h3>Destaques e comentários</h3>${rows.length ? '<table><thead><tr><th scope="col">Referência</th><th scope="col">Destaque</th><th scope="col">Comentário</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>' : '<p class="mu">Nenhum destaque neste documento.</p>'}</section>`;
+      }
+      function vBookHistory() {
+        const book = findItem(ob);
+        if (!book) return vLib();
+        const sessions = S.sessions.filter(session=>session.bookId===book.id)
+          .sort((a,b)=>b.startTime-a.startTime);
+        return `<div class="row"><button data-act="${book.kind==='article'?'opena':'open'}" data-id="${esc(book.id)}">Voltar ao documento</button></div>
+          <h2>${esc(book.title)}</h2>${bTail(book)}
+          <details id="session-history"><summary>Sessões deste documento</summary>
+          ${sessions.map(session=>`<div class="card"><time>${new Date(session.startTime).toLocaleString('pt-BR')}</time><p>Páginas ${session.startPage}–${session.endPage} · ${fmtT(session.duration)}</p></div>`).join('') || '<p class="mu">Nenhuma sessão registrada para este documento.</p>'}</details>`;
       }
       function vBook() {
         const b = findItem(ob);
@@ -857,6 +868,7 @@ ${bTail(a)}`;
         stats: vStats,
         hist: vHist,
         book: vBook,
+        bookhist: vBookHistory,
         artd: vArt,
         goals: vGoals,
         set: vSet,
@@ -876,7 +888,7 @@ ${bTail(a)}`;
         $('#nv').innerHTML =
           NAV.map(
             ([k, i, l]) =>
-              `<a href="#${k}" data-nav="${k}" title="${l}" class="${cur === k || (cur === 'pomo' && k === 'read') || (cur === 'book' && k === 'lib') || (cur === 'artd' && k === 'lib') ? 'on' : ''}">${navIcons[k]}<span class="lb">${l}</span></a>`,
+              `<a href="#${k}" data-nav="${k}" title="${l}" class="${cur === k || (cur === 'pomo' && k === 'read') || (['book','bookhist'].includes(cur) && k === 'lib') || (cur === 'artd' && k === 'lib') ? 'on' : ''}">${navIcons[k]}<span class="lb">${l}</span></a>`,
           ).join('');
         $('#hd').innerHTML = hdr();
         window.refreshReadTrackTheme?.();
@@ -1131,9 +1143,8 @@ ${base > 0 ? `<div class="mu hn" style="margin-top:8px">A linha pontilhada marca
           sel = id;
           return go('read');
         } else if (a === 'hist') {
-          hb = id;
-          range = 'all';
-          return go('hist');
+          ob = id;
+          return go('bookhist');
         } else if (a === 'start') {
           const v = $('#bk').value;
           if (v) {
