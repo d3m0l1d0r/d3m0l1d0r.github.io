@@ -1962,7 +1962,7 @@ body.nm #nv a{min-width:2.5rem;min-height:2.75rem;padding:.625rem 0}
 #notes .note{width:100%;overflow-wrap:anywhere}
 
 /* Activity color remains visible above shared button surfaces. */
-:root[data-theme]{--calendar-1:light-dark(#b8e1ef,#183f56);--calendar-2:light-dark(#86cfc0,#1d665c);--calendar-3:light-dark(#48b897,#258569);--calendar-4:light-dark(#136649,#48c99b)}
+:root[data-theme]{--calendar-1:light-dark(#9adcf2,#145675);--calendar-2:light-dark(#65d4be,#187563);--calendar-3:light-dark(#28b58c,#16815f);--calendar-4:light-dark(#0b6346,#54e3a8)}
 .cal button.cd{display:flex;flex-direction:column;gap:.375rem;align-items:center;justify-content:center;min-height:4rem;padding:.5rem .25rem;border:1px solid var(--rule);border-radius:.75rem;box-shadow:none;background:var(--raised);color:var(--ink)}
 .cal button.cd.l1,.calendar-key.level-1{background:var(--calendar-1)}
 .cal button.cd.l2,.calendar-key.level-2{background:var(--calendar-2)}
