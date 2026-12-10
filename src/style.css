@@ -1975,3 +1975,6 @@ body.nm #nv a{min-width:2.5rem;min-height:2.75rem;padding:.625rem 0}
 .calendar-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1rem;margin-top:1rem;font-size:.75rem;color:var(--secondary)}
 .calendar-legend>span{display:inline-flex;align-items:center;gap:.375rem}
 .calendar-key{width:.875rem;height:.875rem;display:inline-block;border-radius:.25rem;background:var(--raised);border:1px solid var(--rule)}
+.cal{grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal button.cd{width:100%;min-width:0}
+@media(max-width:480px){.cal button.cd{min-height:3rem;aspect-ratio:auto;padding:.375rem 0}.cal button.cd small{font-size:.55rem}}
