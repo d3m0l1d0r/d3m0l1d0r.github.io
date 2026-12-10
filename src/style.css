@@ -1885,3 +1885,18 @@ html:is([data-theme=all-black],[data-theme=midnight-slate],[data-theme=deep-fore
 #pdf-settings select{width:100%;min-height:2.5rem;padding-inline:.75rem}
 #pdf-settings label{font-size:.875rem}
 #pdf-settings label:has(input){margin:.25rem 0}
+
+/* Explicit visibility wins over each panel's component display rules. */
+#pdf-settings[hidden],#file-exports[hidden],#study-tools button[hidden]{display:none}
+#nv,body.nt #nv{background:transparent;border:0;box-shadow:none}
+#hd{background:transparent;border:0;min-height:2.5rem;padding-inline:0}
+#nv a{background:transparent}
+#nv a.on,#nv [aria-current=page]{background:transparent;color:var(--brand)}
+.accent-options{border:0;padding:0;margin:1rem 0;display:flex;gap:.75rem;flex-wrap:wrap}
+.accent-options legend{font-size:.875rem;color:var(--secondary);padding:0;margin-bottom:.75rem}
+button:not(.page-writing):not([data-color]):not(#focus-handle),.accent-options button{border-radius:1rem;background:var(--surface);box-shadow:3px 3px 8px color-mix(in srgb,var(--ground) 80%,black),-2px -2px 6px color-mix(in srgb,var(--surface) 93%,white);padding-inline:.875rem}
+button:active:not(:disabled),.accent-options [aria-pressed=true]{box-shadow:inset 2px 2px 5px color-mix(in srgb,var(--ground) 80%,black);color:var(--brand)}
+button.pri,#save,#intro-open{background:var(--highlight);color:var(--on-action)}
+.accent-options button{min-height:2.5rem}
+#quick-actions button,#colors button,.quick-colors button{box-shadow:none}
+#colors button,.quick-colors button{border-radius:50%}
