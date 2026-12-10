@@ -1095,7 +1095,7 @@ html:is([data-theme=all-black],[data-theme=midnight-slate],[data-theme=deep-fore
 #nv a.on,#nv [aria-current=page]{background:transparent;color:var(--brand)}
 .accent-options{border:0;padding:0;margin:1rem 0;display:flex;gap:.75rem;flex-wrap:wrap}
 .accent-options legend{font-size:.875rem;color:var(--secondary);padding:0;margin-bottom:.75rem}
-button:not(.pri):not(.button-primary):not(#save):not(#intro-open):not(.page-writing):not([data-color]):not(#focus-handle),.accent-options button{border-radius:1rem;background:var(--surface);box-shadow:3px 3px 8px color-mix(in srgb,var(--ground) 80%,black),-2px -2px 6px color-mix(in srgb,var(--surface) 93%,white);padding-inline:.875rem}
+button:where(:not(.pri):not(.button-primary):not(#save):not(#intro-open):not(.page-writing):not([data-color]):not(#focus-handle)),.accent-options button{border-radius:1rem;background:var(--surface);box-shadow:3px 3px 8px color-mix(in srgb,var(--ground) 80%,black),-2px -2px 6px color-mix(in srgb,var(--surface) 93%,white);padding-inline:.875rem}
 button:active:not(:disabled),.accent-options [aria-pressed=true]{box-shadow:inset 2px 2px 5px color-mix(in srgb,var(--ground) 80%,black);color:var(--brand)}
 button.pri,#save,#intro-open{background:var(--highlight);color:var(--on-action)}
 .accent-options button{min-height:2.5rem}
@@ -1163,13 +1163,13 @@ body.nm #nv a{min-width:2.5rem;min-height:2.75rem;padding:.625rem 0}
 #notes .note{width:100%;overflow-wrap:anywhere}
 
 /* Activity color remains visible above shared button surfaces. */
-:root[data-theme]{--calendar-1:light-dark(#9adcf2,#145675);--calendar-2:light-dark(#65d4be,#187563);--calendar-3:light-dark(#28b58c,#16815f);--calendar-4:light-dark(#0b6346,#54e3a8)}
+:root[data-theme]{--calendar-1:#087f5b;--calendar-2:#20c674;--calendar-3:#79ee96;--calendar-4:#c4ff78}
 .cal button.cd{display:flex;flex-direction:column;gap:.375rem;align-items:center;justify-content:center;min-height:4rem;padding:.5rem .25rem;border:1px solid var(--rule);border-radius:.75rem;box-shadow:none;background:var(--raised);color:var(--ink)}
 .cal button.cd.l1,.calendar-key.level-1{background:var(--calendar-1)}
 .cal button.cd.l2,.calendar-key.level-2{background:var(--calendar-2)}
 .cal button.cd.l3,.calendar-key.level-3{background:var(--calendar-3)}
 .cal button.cd.l4,.calendar-key.level-4{background:var(--calendar-4)}
-.cal button.cd.l4{color:light-dark(#f2faf6,#10271e)}
+.cal button.cd.l1{color:#f0fff7}.cal button.cd:is(.l2,.l3,.l4){color:#10271e}
 .cal button.cd small{font-size:.625rem;color:inherit;white-space:nowrap}
 .cal button.cd[aria-current=date]{border:2px solid var(--ink)}
 .cal button.cd[aria-pressed=true]{outline:3px solid var(--brand);outline-offset:2px}
@@ -3819,7 +3819,7 @@ html:is([data-theme=all-black],[data-theme=midnight-slate],[data-theme=deep-fore
 #nv a.on,#nv [aria-current=page]{background:transparent;color:var(--brand)}
 .accent-options{border:0;padding:0;margin:1rem 0;display:flex;gap:.75rem;flex-wrap:wrap}
 .accent-options legend{font-size:.875rem;color:var(--secondary);padding:0;margin-bottom:.75rem}
-button:not(.pri):not(.button-primary):not(#save):not(#intro-open):not(.page-writing):not([data-color]):not(#focus-handle),.accent-options button{border-radius:1rem;background:var(--surface);box-shadow:3px 3px 8px color-mix(in srgb,var(--ground) 80%,black),-2px -2px 6px color-mix(in srgb,var(--surface) 93%,white);padding-inline:.875rem}
+button:where(:not(.pri):not(.button-primary):not(#save):not(#intro-open):not(.page-writing):not([data-color]):not(#focus-handle)),.accent-options button{border-radius:1rem;background:var(--surface);box-shadow:3px 3px 8px color-mix(in srgb,var(--ground) 80%,black),-2px -2px 6px color-mix(in srgb,var(--surface) 93%,white);padding-inline:.875rem}
 button:active:not(:disabled),.accent-options [aria-pressed=true]{box-shadow:inset 2px 2px 5px color-mix(in srgb,var(--ground) 80%,black);color:var(--brand)}
 button.pri,#save,#intro-open{background:var(--highlight);color:var(--on-action)}
 .accent-options button{min-height:2.5rem}
@@ -3887,13 +3887,13 @@ body.nm #nv a{min-width:2.5rem;min-height:2.75rem;padding:.625rem 0}
 #notes .note{width:100%;overflow-wrap:anywhere}
 
 /* Activity color remains visible above shared button surfaces. */
-:root[data-theme]{--calendar-1:light-dark(#9adcf2,#145675);--calendar-2:light-dark(#65d4be,#187563);--calendar-3:light-dark(#28b58c,#16815f);--calendar-4:light-dark(#0b6346,#54e3a8)}
+:root[data-theme]{--calendar-1:#087f5b;--calendar-2:#20c674;--calendar-3:#79ee96;--calendar-4:#c4ff78}
 .cal button.cd{display:flex;flex-direction:column;gap:.375rem;align-items:center;justify-content:center;min-height:4rem;padding:.5rem .25rem;border:1px solid var(--rule);border-radius:.75rem;box-shadow:none;background:var(--raised);color:var(--ink)}
 .cal button.cd.l1,.calendar-key.level-1{background:var(--calendar-1)}
 .cal button.cd.l2,.calendar-key.level-2{background:var(--calendar-2)}
 .cal button.cd.l3,.calendar-key.level-3{background:var(--calendar-3)}
 .cal button.cd.l4,.calendar-key.level-4{background:var(--calendar-4)}
-.cal button.cd.l4{color:light-dark(#f2faf6,#10271e)}
+.cal button.cd.l1{color:#f0fff7}.cal button.cd:is(.l2,.l3,.l4){color:#10271e}
 .cal button.cd small{font-size:.625rem;color:inherit;white-space:nowrap}
 .cal button.cd[aria-current=date]{border:2px solid var(--ink)}
 .cal button.cd[aria-pressed=true]{outline:3px solid var(--brand);outline-offset:2px}
