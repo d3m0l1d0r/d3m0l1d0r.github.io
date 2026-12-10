@@ -1960,3 +1960,18 @@ body.nm #nv a{min-width:2.5rem;min-height:2.75rem;padding:.625rem 0}
 .duration-presets [aria-pressed=true]{outline:2px solid var(--brand);outline-offset:2px}
 #notes{overflow:auto;overscroll-behavior:contain}
 #notes .note{width:100%;overflow-wrap:anywhere}
+
+/* Activity color remains visible above shared button surfaces. */
+:root[data-theme]{--calendar-1:light-dark(#b8e1ef,#183f56);--calendar-2:light-dark(#86cfc0,#1d665c);--calendar-3:light-dark(#48b897,#258569);--calendar-4:light-dark(#136649,#48c99b)}
+.cal button.cd{display:flex;flex-direction:column;gap:.375rem;align-items:center;justify-content:center;min-height:4rem;padding:.5rem .25rem;border:1px solid var(--rule);border-radius:.75rem;box-shadow:none;background:var(--raised);color:var(--ink)}
+.cal button.cd.l1,.calendar-key.level-1{background:var(--calendar-1)}
+.cal button.cd.l2,.calendar-key.level-2{background:var(--calendar-2)}
+.cal button.cd.l3,.calendar-key.level-3{background:var(--calendar-3)}
+.cal button.cd.l4,.calendar-key.level-4{background:var(--calendar-4)}
+.cal button.cd.l4{color:light-dark(#f2faf6,#10271e)}
+.cal button.cd small{font-size:.625rem;color:inherit;white-space:nowrap}
+.cal button.cd[aria-current=date]{border:2px solid var(--ink)}
+.cal button.cd[aria-pressed=true]{outline:3px solid var(--brand);outline-offset:2px}
+.calendar-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1rem;margin-top:1rem;font-size:.75rem;color:var(--secondary)}
+.calendar-legend>span{display:inline-flex;align-items:center;gap:.375rem}
+.calendar-key{width:.875rem;height:.875rem;display:inline-block;border-radius:.25rem;background:var(--raised);border:1px solid var(--rule)}
