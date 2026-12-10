@@ -1924,3 +1924,6 @@ button{line-height:1.4}
 @media(max-width:480px){.book-highlights th,.book-highlights tbody td{padding:.5rem;font-size:.875rem}}
 #comment-tip{background:color-mix(in srgb,var(--annotation) 28%,var(--surface));color:var(--ink);border:1px solid color-mix(in srgb,var(--annotation) 65%,var(--surface));border-radius:1rem;padding:.875rem 1rem;line-height:1.6;box-shadow:var(--shadow)}
 #comment-tip[hidden]{display:none}
+
+#quick-color{padding:0;flex:0 0 2.25rem;width:2.25rem}
+#quick-actions .quick-dot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 .875rem;width:.875rem;min-width:.875rem;height:.875rem;aspect-ratio:1;border-radius:50%}
