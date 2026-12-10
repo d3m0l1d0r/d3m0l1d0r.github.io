@@ -1894,9 +1894,31 @@ html:is([data-theme=all-black],[data-theme=midnight-slate],[data-theme=deep-fore
 #nv a.on,#nv [aria-current=page]{background:transparent;color:var(--brand)}
 .accent-options{border:0;padding:0;margin:1rem 0;display:flex;gap:.75rem;flex-wrap:wrap}
 .accent-options legend{font-size:.875rem;color:var(--secondary);padding:0;margin-bottom:.75rem}
-button:not(.page-writing):not([data-color]):not(#focus-handle),.accent-options button{border-radius:1rem;background:var(--surface);box-shadow:3px 3px 8px color-mix(in srgb,var(--ground) 80%,black),-2px -2px 6px color-mix(in srgb,var(--surface) 93%,white);padding-inline:.875rem}
+button:not(.pri):not(.button-primary):not(#save):not(#intro-open):not(.page-writing):not([data-color]):not(#focus-handle),.accent-options button{border-radius:1rem;background:var(--surface);box-shadow:3px 3px 8px color-mix(in srgb,var(--ground) 80%,black),-2px -2px 6px color-mix(in srgb,var(--surface) 93%,white);padding-inline:.875rem}
 button:active:not(:disabled),.accent-options [aria-pressed=true]{box-shadow:inset 2px 2px 5px color-mix(in srgb,var(--ground) 80%,black);color:var(--brand)}
 button.pri,#save,#intro-open{background:var(--highlight);color:var(--on-action)}
 .accent-options button{min-height:2.5rem}
 #quick-actions button,#colors button,.quick-colors button{box-shadow:none}
 #colors button,.quick-colors button{border-radius:50%}
+
+/* Keep action labels readable in every pointer state. */
+button.pri,button.pri:hover,button.pri:active,button.button-primary,button#save,button#intro-open{
+ background:var(--highlight);color:var(--on-action);opacity:1;font-weight:600
+}
+button:not(:disabled){opacity:1}
+#nv a,#nv a:hover,#nv a[aria-current=page]{text-decoration:none;border-bottom:0}
+#hd{border-bottom:0}
+.row,.editactions,.editactions>form{gap:.75rem}
+button{line-height:1.4}
+.note-list{display:grid;gap:1rem}
+.note-list li+li{border:0}
+.note-list .note{padding:1rem;border-radius:.75rem}
+.note .comment-preview{display:block;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--rule)}
+.book-highlights table{border-collapse:separate;border-spacing:0 .875rem}
+.book-highlights tbody td{background:var(--surface);padding:1rem}
+.book-highlights th:first-child{width:18%}
+.book-highlights th:nth-child(2){width:42%}
+.book-highlights td+td{border-inline-start:1px solid var(--rule)}
+.book-highlights tbody td:first-child{border-radius:.75rem 0 0 .75rem}
+.book-highlights tbody td:last-child{border-radius:0 .75rem .75rem 0}
+@media(max-width:480px){.book-highlights th,.book-highlights tbody td{padding:.5rem;font-size:.875rem}}

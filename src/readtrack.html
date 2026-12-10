@@ -704,8 +704,8 @@ ${calSel ? `<div style="margin-top:10px"><b>${calSel.split('-').reverse().join('
       function bTail(book) {
         const items = book.pdfKey ? parent.readTrackHighlights(book.pdfKey) : [];
         const rows = items.slice().sort((a,b)=>a.page-b.page || a.rects[0][1]-b.rects[0][1]).map(note =>
-          `<tr><td><small>Página ${esc(String(note.page))}</small><blockquote>${esc(note.text)}</blockquote></td><td>${esc(note.comment || "—")}</td></tr>`);
-        return `<section class="book-highlights"><h3>Destaques e comentários</h3>${rows.length ? '<table><thead><tr><th scope="col">Destaque</th><th scope="col">Comentário</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>' : '<p class="mu">Nenhum destaque neste documento.</p>'}</section>`;
+          `<tr><td>Página ${esc(String(note.page))}</td><td><blockquote>${esc(note.text)}</blockquote></td><td>${esc(note.comment || "—")}</td></tr>`);
+        return `<section class="book-highlights"><h3>Destaques e comentários</h3>${rows.length ? '<table><thead><tr><th scope="col">Referência</th><th scope="col">Destaque</th><th scope="col">Comentário</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>' : '<p class="mu">Nenhum destaque neste documento.</p>'}</section>`;
       }
       function vBook() {
         const b = findItem(ob);
