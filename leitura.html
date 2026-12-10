@@ -1163,13 +1163,13 @@ body.nm #nv a{min-width:2.5rem;min-height:2.75rem;padding:.625rem 0}
 #notes .note{width:100%;overflow-wrap:anywhere}
 
 /* Activity color remains visible above shared button surfaces. */
-:root[data-theme]{--calendar-1:#087f5b;--calendar-2:#20c674;--calendar-3:#79ee96;--calendar-4:#c4ff78}
+:root[data-theme]{--calendar-1:#BBF7D0;--calendar-2:#4ADE80;--calendar-3:#15803D}
 .cal button.cd{display:flex;flex-direction:column;gap:.375rem;align-items:center;justify-content:center;min-height:4rem;padding:.5rem .25rem;border:1px solid var(--rule);border-radius:.75rem;box-shadow:none;background:var(--raised);color:var(--ink)}
 .cal button.cd.l1,.calendar-key.level-1{background:var(--calendar-1)}
 .cal button.cd.l2,.calendar-key.level-2{background:var(--calendar-2)}
 .cal button.cd.l3,.calendar-key.level-3{background:var(--calendar-3)}
-.cal button.cd.l4,.calendar-key.level-4{background:var(--calendar-4)}
-.cal button.cd.l1{color:#f0fff7}.cal button.cd:is(.l2,.l3,.l4){color:#10271e}
+
+.cal button.cd:is(.l1,.l2){color:#10271e}.cal button.cd.l3{color:#f0fff7}
 .cal button.cd small{font-size:.625rem;color:inherit;white-space:nowrap}
 .cal button.cd[aria-current=date]{border:2px solid var(--ink)}
 .cal button.cd[aria-pressed=true]{outline:3px solid var(--brand);outline-offset:2px}
@@ -3887,13 +3887,13 @@ body.nm #nv a{min-width:2.5rem;min-height:2.75rem;padding:.625rem 0}
 #notes .note{width:100%;overflow-wrap:anywhere}
 
 /* Activity color remains visible above shared button surfaces. */
-:root[data-theme]{--calendar-1:#087f5b;--calendar-2:#20c674;--calendar-3:#79ee96;--calendar-4:#c4ff78}
+:root[data-theme]{--calendar-1:#BBF7D0;--calendar-2:#4ADE80;--calendar-3:#15803D}
 .cal button.cd{display:flex;flex-direction:column;gap:.375rem;align-items:center;justify-content:center;min-height:4rem;padding:.5rem .25rem;border:1px solid var(--rule);border-radius:.75rem;box-shadow:none;background:var(--raised);color:var(--ink)}
 .cal button.cd.l1,.calendar-key.level-1{background:var(--calendar-1)}
 .cal button.cd.l2,.calendar-key.level-2{background:var(--calendar-2)}
 .cal button.cd.l3,.calendar-key.level-3{background:var(--calendar-3)}
-.cal button.cd.l4,.calendar-key.level-4{background:var(--calendar-4)}
-.cal button.cd.l1{color:#f0fff7}.cal button.cd:is(.l2,.l3,.l4){color:#10271e}
+
+.cal button.cd:is(.l1,.l2){color:#10271e}.cal button.cd.l3{color:#f0fff7}
 .cal button.cd small{font-size:.625rem;color:inherit;white-space:nowrap}
 .cal button.cd[aria-current=date]{border:2px solid var(--ink)}
 .cal button.cd[aria-pressed=true]{outline:3px solid var(--brand);outline-offset:2px}
@@ -4555,12 +4555,12 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
             d = dd.getDate(),
             k = dk(dd.getTime()),
             mi = mp[k] ? agg(mp[k]).ms / 6e4 : 0,
-            lv = !mp[k] ? 0 : mi < 15 ? 1 : mi < 30 ? 2 : mi < 60 ? 3 : 4;
+            lv = !mp[k] ? 0 : mi < 15 ? 1 : mi < 60 ? 2 : 3;
           c += \`<button class="cd l\${lv}\${calSel === k ? ' sel' : ''}" aria-pressed="\${calSel===k}" aria-label="\${dd.toLocaleDateString('pt-BR')}, \${lv ? Math.round(mi)+' minutos de leitura' : 'sem leitura'}" \${k===dk(Date.now())?'aria-current="date"':''} data-tip="\${agg(mp[k]||[]).p} p\xE1ginas \xB7 \${Math.round(mi)} min \xB7 \${(mp[k]||[]).length} sess\xF5es de Pomodoro" data-act="day" data-id="\${k}"><span>\${d}</span><small>\${lv ? Math.round(mi)+" min" : "\u2014"}</small></button>\`;
         }
         const ds = mp[calSel],
           a = ds ? agg(ds) : null;
-        return \`<div class="card"><div class="row" style="justify-content:space-between;margin:0 0 8px"><button class="sm" data-act="cw">\${cw ? 'Ver m\xEAs' : 'Ver semana'}</button><button aria-label="Per\xEDodo anterior" class="sm" data-act="cp">\u2039</button><b>\${calM.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b><button aria-label="Pr\xF3ximo per\xEDodo" class="sm" data-act="cn">\u203A</button></div><div class="cal">\${['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map((x) => \`<span class="mu">\${x}</span>\`).join('')}\${c}</div><div class="calendar-legend" aria-label="Tempo de leitura por dia">\${[[0,'Sem leitura'],[1,'At\xE9 14 min'],[2,'15\u201329 min'],[3,'30\u201359 min'],[4,'60 min ou mais']].map(([level,label])=>\`<span><i class="calendar-key level-\${level}" aria-hidden="true"></i>\${label}</span>\`).join('')}</div>
+        return \`<div class="card"><div class="row" style="justify-content:space-between;margin:0 0 8px"><button class="sm" data-act="cw">\${cw ? 'Ver m\xEAs' : 'Ver semana'}</button><button aria-label="Per\xEDodo anterior" class="sm" data-act="cp">\u2039</button><b>\${calM.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b><button aria-label="Pr\xF3ximo per\xEDodo" class="sm" data-act="cn">\u203A</button></div><div class="cal">\${['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map((x) => \`<span class="mu">\${x}</span>\`).join('')}\${c}</div><div class="calendar-legend" aria-label="Tempo de leitura por dia">\${[[0,'Sem leitura'],[1,'Pouco \xB7 at\xE9 14 min'],[2,'M\xE9dio \xB7 15\u201359 min'],[3,'Muito \xB7 60 min ou mais']].map(([level,label])=>\`<span><i class="calendar-key level-\${level}" aria-hidden="true"></i>\${label}</span>\`).join('')}</div>
 \${calSel ? \`<div style="margin-top:10px"><b>\${calSel.split('-').reverse().join('/')}</b>: \${a ? \`\${fmtT(a.ms)} \xB7 \${a.n} sess\xF5es \xB7 \${a.p} p\xE1ginas \xB7 \${[...new Set(ds.map((x) => (S.books.find((b) => b.id === x.bookId) || {}).title).filter(Boolean))].map(esc).join(', ')}\` : '<span class="mu">Sem leitura neste dia.</span>'}</div>\` : '<div class="mu" style="margin-top:8px">Toque em um dia para ver os detalhes.</div>'}</div>\`;
       }
       function vHist() {
