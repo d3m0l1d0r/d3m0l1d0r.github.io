@@ -44,6 +44,7 @@ export function studyTools(current) {
   startBackup(notice);
   const actions=new Map();
   function present(group){
+    $("#hover-comments").value=read("reader.hoverComments","off");
     result.replaceChildren();$("#study-heading").textContent=group==="PDF"?"Leitura e aparência":group;
     $("#pdf-settings").hidden=group!=="PDF";$("#file-exports").hidden=group!=="Exportações";
     for(const [name,b] of actions){
@@ -121,6 +122,24 @@ export function studyTools(current) {
     for(const n of [...marks].sort((a,b)=>a-b)){const row=document.createElement("li");list.append(row);button(row,"Página "+n,()=>jump(c,n))}
 
   });
+  const tip=$("#comment-tip");
+  $("#hover-comments").onchange=e=>{put("reader.hoverComments",e.target.value);tip.hidden=true};
+  $("#reader").addEventListener("pointermove",e=>{
+    tip.hidden=true;
+    if(e.pointerType!=="mouse"||e.buttons||!getSelection().isCollapsed)return;
+    const mode=read("reader.hoverComments","off");
+    const paper=e.target.closest(".paper"),c=current();
+    if(mode==="off"||!paper||$("#reader").classList.contains("hide-marks"))return;
+    const box=paper.getBoundingClientRect(),x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height;
+    const note=c.items.findLast(n=>n.page===+paper.dataset.page&&n.rects.some(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h));
+    if(!note?.comment)return;
+    tip.textContent=mode==="short"&&note.comment.length>120?note.comment.slice(0,120)+"…":note.comment;
+    tip.style.setProperty("--annotation",colorValue(note.color));
+    tip.hidden=false;
+    tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,Math.max(8,e.clientX-16))+"px";
+    tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-18)+"px";
+  });
+  for(const event of ["pointerleave","pointerdown","scroll"])$("#reader").addEventListener(event,()=>tip.hidden=true);
   $("#settings-colors").onclick=()=>{dialog.close();$("#highlights-tab").click()};
   $("#reader-settings").onclick=()=>present("PDF");
   action("Exportar Obsidian", (c) => {

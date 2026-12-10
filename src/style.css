@@ -1922,3 +1922,5 @@ button{line-height:1.4}
 .book-highlights tbody td:first-child{border-radius:.75rem 0 0 .75rem}
 .book-highlights tbody td:last-child{border-radius:0 .75rem .75rem 0}
 @media(max-width:480px){.book-highlights th,.book-highlights tbody td{padding:.5rem;font-size:.875rem}}
+#comment-tip{background:color-mix(in srgb,var(--annotation) 13%,var(--surface));color:var(--ink);border:1px solid color-mix(in srgb,var(--annotation) 45%,var(--rule));border-inline-start:3px solid var(--annotation);border-radius:.75rem;padding:.75rem 1rem;line-height:1.6;box-shadow:var(--shadow)}
+#comment-tip[hidden]{display:none}
