@@ -1128,6 +1128,23 @@ button{line-height:1.4}
 
 #quick-color{padding:0;flex:0 0 2.25rem;width:2.25rem}
 #quick-actions .quick-dot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 .875rem;width:.875rem;min-width:.875rem;height:.875rem;aspect-ratio:1;border-radius:50%}
+
+.book,.book.full{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
+.book .bi,.book.full .bi{width:100%;min-width:0;text-align:center}
+.book .bi>b{display:block}
+.book .bi>b button{justify-content:center;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.book .bi>.mu{margin-top:.5rem}
+.book .row{justify-content:center;margin-top:1rem}
+.book .bar{width:min(100%,24rem);height:.75rem;margin:1rem auto .75rem;border-radius:999px;overflow:hidden;background:var(--raised)}
+.book .bar i{display:block;height:100%;border-radius:inherit;background:var(--highlight);transition:width 240ms ease}
+.session-picker fieldset{border:0;padding:0;margin:0}
+.session-picker legend{margin-bottom:1rem;font-weight:500}
+.session-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem}
+.session-books button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:8rem;padding:1rem;text-align:center;overflow-wrap:anywhere}
+.session-books button span,.session-books button small{color:var(--secondary)}
+.session-books button[aria-pressed=true]{outline:2px solid var(--brand);outline-offset:2px;background:var(--raised);color:var(--ink)}
+.session-picker>.row{justify-content:center;margin-top:1.5rem;gap:1rem}
+@media(prefers-reduced-motion:reduce){.book .bar i{transition:none}}
 body:has(>#startup)>:not(#startup){visibility:hidden}#startup{position:fixed;inset:0;z-index:100;background:#101412;color:#e8ece9;display:flex;align-items:center;justify-content:center;gap:.75rem;font:600 1.65rem system-ui}#startup svg{width:2.25rem;height:2.25rem;stroke:currentColor;stroke-width:2;fill:none}#startup>*{animation:brand-in .45s ease-out both}@keyframes brand-in{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#startup>*{animation:none}}</style><script>// All three documents share the same origin. A custom event covers srcdoc
 // updates in this tab; storage events keep other tabs in sync.
 (() => {
@@ -3773,6 +3790,23 @@ button{line-height:1.4}
 
 #quick-color{padding:0;flex:0 0 2.25rem;width:2.25rem}
 #quick-actions .quick-dot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 .875rem;width:.875rem;min-width:.875rem;height:.875rem;aspect-ratio:1;border-radius:50%}
+
+.book,.book.full{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
+.book .bi,.book.full .bi{width:100%;min-width:0;text-align:center}
+.book .bi>b{display:block}
+.book .bi>b button{justify-content:center;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.book .bi>.mu{margin-top:.5rem}
+.book .row{justify-content:center;margin-top:1rem}
+.book .bar{width:min(100%,24rem);height:.75rem;margin:1rem auto .75rem;border-radius:999px;overflow:hidden;background:var(--raised)}
+.book .bar i{display:block;height:100%;border-radius:inherit;background:var(--highlight);transition:width 240ms ease}
+.session-picker fieldset{border:0;padding:0;margin:0}
+.session-picker legend{margin-bottom:1rem;font-weight:500}
+.session-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem}
+.session-books button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:8rem;padding:1rem;text-align:center;overflow-wrap:anywhere}
+.session-books button span,.session-books button small{color:var(--secondary)}
+.session-books button[aria-pressed=true]{outline:2px solid var(--brand);outline-offset:2px;background:var(--raised);color:var(--ink)}
+.session-picker>.row{justify-content:center;margin-top:1.5rem;gap:1rem}
+@media(prefers-reduced-motion:reduce){.book .bar i{transition:none}}
 `});var Dd,ld=S(()=>{Dd=`/* Palette values are shared by the landing page, reader and dashboard. */
 :root,html[data-theme="all-black"] {color-scheme:dark;--ground:#000000;--surface:#121212;--ink:#E4E4E7;--highlight:#3B82F6;--on-action:#101114}
 html[data-theme="midnight-slate"]{color-scheme:dark;--ground:#0F172A;--surface:#1E293B;--ink:#F8FAFC;--highlight:#38BDF8;--on-action:#101114}
@@ -4183,7 +4217,7 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
       const bcard = (
         b,
         full,
-      ) => \`<div class="card book\${full ? ' full c' : ''}"><div class="cov">\${b.cover ? \`<img src="\${b.cover}" alt="">\` : b.kind === 'article' ? '' : ''}</div><div class="bi"><b><button data-act="\${b.kind === 'article' ? 'opena' : 'open'}" data-id="\${b.id}" style="cursor:pointer">\${esc(b.title)}</button></b><div class="mu">\${esc(b.author)}</div><div class="bar"><i style="width:\${pct(b)}%"></i></div>
+      ) => \`<div class="card book\${full ? ' full c' : ''}"><div class="cov">\${b.cover ? \`<img src="\${b.cover}" alt="">\` : b.kind === 'article' ? '' : ''}</div><div class="bi"><b><button data-act="\${b.kind === 'article' ? 'opena' : 'open'}" data-id="\${b.id}" style="cursor:pointer">\${esc(b.title)}</button></b><div class="mu">\${esc(b.author)}</div><div class="bar" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="\${pct(b)}"><i style="width:\${pct(b)}%"></i></div>
 <div class="mu">\${pct(b)}% \xB7 \${full ? \`<input class="pg" type="number" min="0" max="\${b.totalPages}" value="\${b.currentPage}" data-id="\${b.id}">\` : b.currentPage} / \${b.totalPages} p\xE1g.\${full ? ' \xB7 ' + ST[b.status] : ''}</div>
 <div class="row"><button class="sm pri" data-act="go" data-id="\${b.id}">\${full ? 'Ler' : 'Continuar leitura'}</button>\${full ? \`<button class="sm" data-act="edit" data-id="\${b.id}">Editar</button><button class="sm" data-act="hist" data-id="\${b.id}">Hist\xF3rico</button><button class="sm" data-act="del" data-id="\${b.id}">Excluir</button>\` : ''}</div></div></div>\`;
       const tile = (k, l, detail = "") =>
@@ -4281,7 +4315,9 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
         const op = [...S.books, ...S.articles].filter(
           (b) => b.status !== 'done' && b.status !== 'dropped',
         );
-        return \`<div class="card">\${op.length ? \`<label>Livro ou artigo<select id="bk">\${op.map((b) => \`<option value="\${b.id}"\${sel === b.id ? ' selected' : ''}>\${b.kind === 'article' ? 'Artigo: ' : ''}\${esc(b.title)} (p\xE1g. \${b.currentPage})</option>\`).join('')}</select></label><div class="row"><button class="pri" data-act="start">Come\xE7ar sess\xE3o</button><button data-act="free">Pomodoro livre</button></div>\` : '<span class="mu">Cadastre um livro na biblioteca para iniciar uma sess\xE3o.</span>'}</div>\`;
+        if (!op.some(book=>book.id===sel)) sel=op[0]?.id || '';
+        return \`<div class="card session-picker">\${op.length ? \`<fieldset><legend>Escolha sua leitura</legend><div class="session-books">\${op.map(book=>\`<button type="button" data-act="choose-reading" data-id="\${esc(book.id)}" aria-pressed="\${sel===book.id}"><strong>\${esc(book.title)}</strong>\${book.author ? \`<span>\${esc(book.author)}</span>\` : ''}<small>P\xE1gina \${book.currentPage} \xB7 \${pct(book)}%</small></button>\`).join('')}</div></fieldset><div class="row"><button class="pri" data-act="start">Come\xE7ar sess\xE3o</button><button data-act="free">Pomodoro livre</button></div>\` : '<p class="mu">Cadastre um livro na biblioteca para iniciar uma sess\xE3o.</p>'}</div>\`;
+
       }
       function pset() {
         const f = (k, l) =>
@@ -4946,8 +4982,10 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
         } else if (a === 'hist') {
           ob = id;
           return go('bookhist');
+        } else if (a === 'choose-reading') {
+          sel=id;
         } else if (a === 'start') {
-          const v = $('#bk').value;
+          const v = sel;
           if (v) {
             tNew(v);
             tStart();

@@ -1927,3 +1927,20 @@ button{line-height:1.4}
 
 #quick-color{padding:0;flex:0 0 2.25rem;width:2.25rem}
 #quick-actions .quick-dot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 .875rem;width:.875rem;min-width:.875rem;height:.875rem;aspect-ratio:1;border-radius:50%}
+
+.book,.book.full{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
+.book .bi,.book.full .bi{width:100%;min-width:0;text-align:center}
+.book .bi>b{display:block}
+.book .bi>b button{justify-content:center;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.book .bi>.mu{margin-top:.5rem}
+.book .row{justify-content:center;margin-top:1rem}
+.book .bar{width:min(100%,24rem);height:.75rem;margin:1rem auto .75rem;border-radius:999px;overflow:hidden;background:var(--raised)}
+.book .bar i{display:block;height:100%;border-radius:inherit;background:var(--highlight);transition:width 240ms ease}
+.session-picker fieldset{border:0;padding:0;margin:0}
+.session-picker legend{margin-bottom:1rem;font-weight:500}
+.session-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem}
+.session-books button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:8rem;padding:1rem;text-align:center;overflow-wrap:anywhere}
+.session-books button span,.session-books button small{color:var(--secondary)}
+.session-books button[aria-pressed=true]{outline:2px solid var(--brand);outline-offset:2px;background:var(--raised);color:var(--ink)}
+.session-picker>.row{justify-content:center;margin-top:1.5rem;gap:1rem}
+@media(prefers-reduced-motion:reduce){.book .bar i{transition:none}}
