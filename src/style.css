@@ -1944,3 +1944,19 @@ button{line-height:1.4}
 .session-books button[aria-pressed=true]{outline:2px solid var(--brand);outline-offset:2px;background:var(--raised);color:var(--ink)}
 .session-picker>.row{justify-content:center;margin-top:1.5rem;gap:1rem}
 @media(prefers-reduced-motion:reduce){.book .bar i{transition:none}}
+
+#nv a svg{display:block;width:1.25rem;height:1.25rem;min-width:1.25rem;flex:0 0 1.25rem;stroke:currentColor;fill:none}
+body.nm #nv a{min-width:2.5rem;min-height:2.75rem;padding:.625rem 0}
+.duration-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:1rem;margin:1.5rem 0}
+.duration-card{padding:1rem;background:var(--surface);border-radius:1rem;text-align:center}
+.duration-card label{display:block;color:var(--ink);font-weight:500}
+.duration-card small{color:var(--secondary)}
+.duration-stepper{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.5rem 0}
+.duration-stepper input{appearance:textfield;width:5rem;text-align:center;font-size:1.75rem;font-variant-numeric:tabular-nums;border:0;padding:.25rem}
+.duration-stepper input::-webkit-inner-spin-button,.duration-stepper input::-webkit-outer-spin-button{appearance:none;margin:0}
+.duration-stepper>div{display:grid;gap:.25rem}
+.duration-stepper button{width:2.5rem;min-height:2.25rem;padding:0}
+.duration-presets{justify-content:center;gap:.75rem}
+.duration-presets [aria-pressed=true]{outline:2px solid var(--brand);outline-offset:2px}
+#notes{overflow:auto;overscroll-behavior:contain}
+#notes .note{width:100%;overflow-wrap:anywhere}

@@ -8,7 +8,7 @@ for (const dir of ["cmaps", "standard_fonts"]) {
       assets[name] = (await fs.readFile(base + name)).toString("base64");
 }
 await fs.writeFile("src/assets.json", JSON.stringify(assets));
-const names={write:"type",outline:"list-tree",savePdf:"save",exit:"minimize-2",sun:"sun",moon:"moon",search:"search",bubble:"message-square-text",trash:"trash-2",eye:"eye",book:"book-open",folder:"folder-open",file:"file-text",left:"chevron-left",right:"chevron-right",minus:"minus",plus:"plus",panel:"panel-right",marker:"highlighter",close:"x",disk:"hard-drive",check:"check",note:"bookmark",reader:"book-open",dash:"layout-dashboard",lib:"library",read:"timer",goals:"flag",stats:"chart-column",hist:"calendar-days",set:"settings",more:"ellipsis"};
+const names={up:"chevron-up",down:"chevron-down",write:"type",outline:"list-tree",savePdf:"save",exit:"minimize-2",sun:"sun",moon:"moon",search:"search",bubble:"message-square-text",trash:"trash-2",eye:"eye",book:"book-open",folder:"folder-open",file:"file-text",left:"chevron-left",right:"chevron-right",minus:"minus",plus:"plus",panel:"panel-right",marker:"highlighter",close:"x",disk:"hard-drive",check:"check",note:"bookmark",reader:"book-open",dash:"layout-dashboard",lib:"library",read:"timer",goals:"flag",stats:"chart-column",hist:"calendar-days",set:"settings",more:"ellipsis"};
 const icons={};
 for(const [key,name] of Object.entries(names)){
  const svg=await fs.readFile("node_modules/lucide-static/icons/"+name+".svg","utf8");

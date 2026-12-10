@@ -1145,6 +1145,22 @@ button{line-height:1.4}
 .session-books button[aria-pressed=true]{outline:2px solid var(--brand);outline-offset:2px;background:var(--raised);color:var(--ink)}
 .session-picker>.row{justify-content:center;margin-top:1.5rem;gap:1rem}
 @media(prefers-reduced-motion:reduce){.book .bar i{transition:none}}
+
+#nv a svg{display:block;width:1.25rem;height:1.25rem;min-width:1.25rem;flex:0 0 1.25rem;stroke:currentColor;fill:none}
+body.nm #nv a{min-width:2.5rem;min-height:2.75rem;padding:.625rem 0}
+.duration-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:1rem;margin:1.5rem 0}
+.duration-card{padding:1rem;background:var(--surface);border-radius:1rem;text-align:center}
+.duration-card label{display:block;color:var(--ink);font-weight:500}
+.duration-card small{color:var(--secondary)}
+.duration-stepper{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.5rem 0}
+.duration-stepper input{appearance:textfield;width:5rem;text-align:center;font-size:1.75rem;font-variant-numeric:tabular-nums;border:0;padding:.25rem}
+.duration-stepper input::-webkit-inner-spin-button,.duration-stepper input::-webkit-outer-spin-button{appearance:none;margin:0}
+.duration-stepper>div{display:grid;gap:.25rem}
+.duration-stepper button{width:2.5rem;min-height:2.25rem;padding:0}
+.duration-presets{justify-content:center;gap:.75rem}
+.duration-presets [aria-pressed=true]{outline:2px solid var(--brand);outline-offset:2px}
+#notes{overflow:auto;overscroll-behavior:contain}
+#notes .note{width:100%;overflow-wrap:anywhere}
 body:has(>#startup)>:not(#startup){visibility:hidden}#startup{position:fixed;inset:0;z-index:100;background:#101412;color:#e8ece9;display:flex;align-items:center;justify-content:center;gap:.75rem;font:600 1.65rem system-ui}#startup svg{width:2.25rem;height:2.25rem;stroke:currentColor;stroke-width:2;fill:none}#startup>*{animation:brand-in .45s ease-out both}@keyframes brand-in{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#startup>*{animation:none}}</style><script>// All three documents share the same origin. A custom event covers srcdoc
 // updates in this tab; storage events keep other tabs in sync.
 (() => {
@@ -1235,7 +1251,35 @@ body:has(>#startup)>:not(#startup){visibility:hidden}#startup{position:fixed;ins
 <p id="feedback" role="status"></p><div class="editactions"><button type="button" class="button-secondary" id="copy">Copiar citação</button><button type="button" class="button-destructive" id="remove">Remover</button><button id="save">Salvar</button></div></form></dialog>
 <dialog id="tracker"><div class="trackhead"><button id="back" hidden>Leitor</button></div><iframe id="rt-frame" title="ReadTrack — biblioteca, sessões e estatísticas"></iframe></dialog><dialog id="study-dialog"><button id="study-close">Fechar</button><h2 id="study-heading">Estudo</h2><div id="pdf-settings" hidden><fieldset class="accent-options"><legend>Cor dos botões</legend><button type="button" data-accent="default" aria-pressed="false">Do tema</button><button type="button" data-accent="blue" aria-pressed="false">Azul</button><button type="button" data-accent="green" aria-pressed="false">Verde</button><button type="button" data-accent="violet" aria-pressed="false">Violeta</button><button type="button" data-accent="amber" aria-pressed="false">Âmbar</button><button type="button" data-accent="rose" aria-pressed="false">Rosa</button></fieldset><label for="pdf-theme-choice">Tema da interface e da página</label><select class="theme-select" id="pdf-theme-choice"></select><label for="hover-comments">Comentário ao passar o mouse</label><select id="hover-comments"><option value="off">Desativado</option><option value="full">Comentário completo</option><option value="short">Prévia curta</option></select><button id="settings-colors" data-needs-pdf disabled>Cor do destaque</button><label><input id="auto-focus-pdf" type="checkbox"> Abrir PDFs em modo foco</label><label><input id="pdf-dates" type="checkbox"> Mostrar início da leitura e data atual no leitor</label><label for="dock-position">Barra do modo foco</label><select id="dock-position"><option value="top">No topo</option><option value="side">Na lateral direita</option></select><label><input type="checkbox" id="dock-auto"> Ocultar a barra quando estiver sem uso</label><label for="layout">Navegação</label><select id="layout"><option value="single">Página a página</option><option value="flow">Rolagem contínua</option></select>
 <label for="fit">Tamanho da página</label><select id="fit"><option value="normal">Leitura padrão</option><option value="width">Ajustar à largura</option><option value="page">Página inteira</option></select>
-</div><div id="file-exports" class="transfer-grid" hidden><section class="transfer-card" id="export-documents"><h3><i data-icon="file"></i>Documentos</h3><button id="export">Exportar destaques (.md)</button><button id="export-all">Exportar biblioteca (.md)</button></section><section class="transfer-card" id="export-backups"><h3><i data-icon="disk"></i>Backup local</h3></section></div><div id="study-tools"></div><section id="results" aria-live="polite"></section></dialog><div id="comment-tip" role="tooltip" hidden></div><footer><button id="exit-reader-focus" hidden>Sair do foco</button><span id="reading-dates" hidden></span><span><i data-icon="file"></i><span id="footname"></span></span><button id="elapsed" hidden title="Pausar ou continuar Pomodoro"></button><span id="position"></span></footer><div id="message" role="status" hidden></div><script>"use strict";(()=>{var KG=Object.create;var bI=Object.defineProperty;var JG=Object.getOwnPropertyDescriptor;var xG=Object.getOwnPropertyNames;var bG=Object.getPrototypeOf,LG=Object.prototype.hasOwnProperty;var LI=(B=>typeof require<"u"?require:typeof Proxy<"u"?new Proxy(B,{get:(A,e)=>(typeof require<"u"?require:A)[e]}):B)(function(B){if(typeof require<"u")return require.apply(this,arguments);throw Error('Dynamic require of "'+B+'" is not supported')});var S=(B,A,e)=>()=>{if(e)throw e[0];try{return B&&(A=B(B=0)),A}catch(g){throw e=[g],g}};var DA=(B,A)=>()=>{try{return A||B((A={exports:{}}).exports,A),A.exports}catch(e){throw A=0,e}};var NG=(B,A,e,g)=>{if(A&&typeof A=="object"||typeof A=="function")for(let t of xG(A))!LG.call(B,t)&&t!==e&&bI(B,t,{get:()=>A[t],enumerable:!(g=JG(A,t))||g.enumerable});return B};var rg=(B,A,e)=>(e=B!=null?KG(bG(B)):{},NG(A||!B||!B.__esModule?bI(e,"default",{value:B,enumerable:!0}):e,B));var p,l=S(()=>{p={write:`<svg aria-hidden="true"
+</div><div id="file-exports" class="transfer-grid" hidden><section class="transfer-card" id="export-documents"><h3><i data-icon="file"></i>Documentos</h3><button id="export">Exportar destaques (.md)</button><button id="export-all">Exportar biblioteca (.md)</button></section><section class="transfer-card" id="export-backups"><h3><i data-icon="disk"></i>Backup local</h3></section></div><div id="study-tools"></div><section id="results" aria-live="polite"></section></dialog><div id="comment-tip" role="tooltip" hidden></div><footer><button id="exit-reader-focus" hidden>Sair do foco</button><span id="reading-dates" hidden></span><span><i data-icon="file"></i><span id="footname"></span></span><button id="elapsed" hidden title="Pausar ou continuar Pomodoro"></button><span id="position"></span></footer><div id="message" role="status" hidden></div><script>"use strict";(()=>{var KG=Object.create;var bI=Object.defineProperty;var JG=Object.getOwnPropertyDescriptor;var xG=Object.getOwnPropertyNames;var bG=Object.getPrototypeOf,LG=Object.prototype.hasOwnProperty;var LI=(B=>typeof require<"u"?require:typeof Proxy<"u"?new Proxy(B,{get:(A,e)=>(typeof require<"u"?require:A)[e]}):B)(function(B){if(typeof require<"u")return require.apply(this,arguments);throw Error('Dynamic require of "'+B+'" is not supported')});var S=(B,A,e)=>()=>{if(e)throw e[0];try{return B&&(A=B(B=0)),A}catch(g){throw e=[g],g}};var DA=(B,A)=>()=>{try{return A||B((A={exports:{}}).exports,A),A.exports}catch(e){throw A=0,e}};var NG=(B,A,e,g)=>{if(A&&typeof A=="object"||typeof A=="function")for(let t of xG(A))!LG.call(B,t)&&t!==e&&bI(B,t,{get:()=>A[t],enumerable:!(g=JG(A,t))||g.enumerable});return B};var rg=(B,A,e)=>(e=B!=null?KG(bG(B)):{},NG(A||!B||!B.__esModule?bI(e,"default",{value:B,enumerable:!0}):e,B));var p,l=S(()=>{p={up:`<svg aria-hidden="true"
+  class="lucide lucide-chevron-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 15-6-6-6 6" />
+</svg>
+`,down:`<svg aria-hidden="true"
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+`,write:`<svg aria-hidden="true"
   class="lucide lucide-type"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -3807,6 +3851,22 @@ button{line-height:1.4}
 .session-books button[aria-pressed=true]{outline:2px solid var(--brand);outline-offset:2px;background:var(--raised);color:var(--ink)}
 .session-picker>.row{justify-content:center;margin-top:1.5rem;gap:1rem}
 @media(prefers-reduced-motion:reduce){.book .bar i{transition:none}}
+
+#nv a svg{display:block;width:1.25rem;height:1.25rem;min-width:1.25rem;flex:0 0 1.25rem;stroke:currentColor;fill:none}
+body.nm #nv a{min-width:2.5rem;min-height:2.75rem;padding:.625rem 0}
+.duration-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:1rem;margin:1.5rem 0}
+.duration-card{padding:1rem;background:var(--surface);border-radius:1rem;text-align:center}
+.duration-card label{display:block;color:var(--ink);font-weight:500}
+.duration-card small{color:var(--secondary)}
+.duration-stepper{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.5rem 0}
+.duration-stepper input{appearance:textfield;width:5rem;text-align:center;font-size:1.75rem;font-variant-numeric:tabular-nums;border:0;padding:.25rem}
+.duration-stepper input::-webkit-inner-spin-button,.duration-stepper input::-webkit-outer-spin-button{appearance:none;margin:0}
+.duration-stepper>div{display:grid;gap:.25rem}
+.duration-stepper button{width:2.5rem;min-height:2.25rem;padding:0}
+.duration-presets{justify-content:center;gap:.75rem}
+.duration-presets [aria-pressed=true]{outline:2px solid var(--brand);outline-offset:2px}
+#notes{overflow:auto;overscroll-behavior:contain}
+#notes .note{width:100%;overflow-wrap:anywhere}
 `});var Dd,ld=S(()=>{Dd=`/* Palette values are shared by the landing page, reader and dashboard. */
 :root,html[data-theme="all-black"] {color-scheme:dark;--ground:#000000;--surface:#121212;--ink:#E4E4E7;--highlight:#3B82F6;--on-action:#101114}
 html[data-theme="midnight-slate"]{color-scheme:dark;--ground:#0F172A;--surface:#1E293B;--ink:#F8FAFC;--highlight:#38BDF8;--on-action:#101114}
@@ -4320,9 +4380,8 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
 
       }
       function pset() {
-        const f = (k, l) =>
-          \`<label>\${l} (min)<input type="number" min="1" data-set="\${k}" value="\${S.set[k]}"></label>\`;
-        return \`<h3 data-tip="Mudan\xE7as valem a partir da pr\xF3xima fase.\\nPausas n\xE3o contam como leitura.\\nA sess\xE3o termina sozinha ao completar os ciclos.">Pomodoro</h3><div class="row">\${[25, 45, 50, 60].map((n) => \`<button class="sm\${S.set.work == n ? ' pri' : ''}" data-act="pre" data-id="\${n}">\${n} min</button>\`).join('')}</div><div class="grid" style="margin-top:10px">\${f('work', 'Foco')}\${f('short', 'Pausa curta')}\${f('long', 'Pausa longa')}<label>Ciclos por sess\xE3o<input type="number" min="1" data-set="cycles" value="\${S.set.cycles}"></label></div><p class="mu hn">Mudan\xE7as valem a partir da pr\xF3xima fase. Pausas n\xE3o contam como leitura. A sess\xE3o termina sozinha ao completar os ciclos.</p>\`;
+        const f = (k, label, unit) => \`<div class="duration-card"><label for="duration-\${k}">\${label}</label><div class="duration-stepper"><input id="duration-\${k}" type="number" min="1" max="\${k==='cycles'?24:240}" data-set="\${k}" value="\${S.set[k]}" aria-label="\${label}"><div><button type="button" data-step="1" data-target="\${k}" aria-label="Aumentar \${label.toLowerCase()}">\${navIcons.up}</button><button type="button" data-step="-1" data-target="\${k}" aria-label="Diminuir \${label.toLowerCase()}">\${navIcons.down}</button></div></div><small>\${unit}</small></div>\`;
+        return \`<h3>Pomodoro</h3><div class="row duration-presets">\${[25,45,50,60].map(n=>\`<button class="sm" aria-pressed="\${S.set.work==n}" data-act="pre" data-id="\${n}">\${n} min</button>\`).join('')}</div><div class="duration-grid">\${f('work','Foco','minutos')}\${f('short','Pausa curta','minutos')}\${f('long','Pausa longa','minutos')}\${f('cycles','Ciclos','por sess\xE3o')}</div>\`;
       }
       const vFocus = () => (T ? tview() : startCard());
       function vRead() {
@@ -4725,7 +4784,7 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
         $('#nv').innerHTML =
           NAV.map(
             ([k, i, l]) =>
-              \`<a href="#\${k}" data-nav="\${k}" title="\${l}" class="\${cur === k || (cur === 'pomo' && k === 'read') || (['book','bookhist'].includes(cur) && k === 'lib') || (cur === 'artd' && k === 'lib') ? 'on' : ''}">\${navIcons[k]}<span class="lb">\${l}</span></a>\`,
+              \`<a href="#\${k}" data-nav="\${k}" title="\${l}" aria-label="\${l}" class="\${cur === k || (cur === 'pomo' && k === 'read') || (['book','bookhist'].includes(cur) && k === 'lib') || (cur === 'artd' && k === 'lib') ? 'on' : ''}">\${navIcons[k]}<span class="lb">\${l}</span></a>\`,
           ).join('');
         $('#hd').innerHTML = hdr();
         window.refreshReadTrackTheme?.();
@@ -5167,6 +5226,15 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
           $('#transfer-status').textContent='Arquivo JSON inv\xE1lido.';
         }
       }
+      document.addEventListener('click',event=>{
+        const button=event.target.closest('[data-step]');
+        if(!button)return;
+        const input=document.getElementById('duration-'+button.dataset.target);
+        const next=Math.min(+input.max,Math.max(+input.min,(+input.value||1)+(+button.dataset.step)));
+        input.value=next;
+        input.dispatchEvent(new Event('change',{bubbles:true}));
+        document.getElementById('duration-'+button.dataset.target)?.focus();
+      });
       document.addEventListener('change', async (e) => {
         const t = e.target;
         if(t.name==='pdf'){
@@ -5191,7 +5259,7 @@ html[data-theme="all-white"]{color-scheme:light;--ground:#FFFFFF;--surface:#F4F4
           }
           save();
         } else if (t.dataset.set) {
-          S.set[t.dataset.set] = t.dataset.set === 'theme' ? t.value : Math.max(1, +t.value || 1);
+          S.set[t.dataset.set] = t.dataset.set === 'theme' ? t.value : Math.min(t.max ? +t.max : Infinity,Math.max(1, +t.value || 1));
           save();
         } else if (t.id === 'fs') fs = t.value;
         else if (t.id === 'so') so = t.value;
