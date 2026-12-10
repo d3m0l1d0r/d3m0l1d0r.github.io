@@ -1741,7 +1741,7 @@ footer:has(#reading-dates:not([hidden])){height:auto;min-height:32px;flex-wrap:w
 #session-history summary{padding-block:12px;cursor:pointer}
 .session-layout,.focus #pg{max-width:920px;margin-inline:auto}.session-layout .row,.focus #pg .row{justify-content:center;gap:12px}.session-layout h2,.session-layout h3{text-align:center}
 header #find-open{margin-left:auto;min-height:40px;min-width:40px}header #dashboard{margin-left:8px}
-#find-bar{display:flex;align-items:center;gap:8px;width:min(100%,640px);align-self:center;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--rule)}
+#find-bar:not([hidden]){display:flex;align-items:center;gap:8px;width:min(100%,640px);align-self:center;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--rule)}
 #find-query{flex:1;min-width:0;font:inherit;border:0;background:transparent;color:var(--ink);padding:8px}#find-count{font-size:var(--xs);color:var(--secondary);max-width:32%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #find-bar button,#page-theme{min-width:32px;min-height:32px}
 ::highlight(pdf-find){background:#f7bd57;color:#171717}
@@ -1856,7 +1856,6 @@ button:not(.sw1):not(.cb):not([data-color]),input,textarea,select{border-radius:
 .transfer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}.transfer-grid h4{margin:0 0 1rem}.transfer input{max-width:100%}.transfer output{color:var(--secondary)}
 .command-dialog{width:min(28rem,94vw);padding:1.25rem}.command-dialog input{width:100%;margin:.5rem 0;padding:.65rem}.command-list{display:grid;gap:.25rem}.command-list button{justify-content:flex-start;text-align:left;padding:.5rem}
 :root{scrollbar-width:thin}.badge,.chip{background:var(--raised);color:var(--ink);border-radius:999px}
-@media(hover:hover){.book .row button:not(.pri){opacity:0}.book:hover .row button,.book:focus-within .row button{opacity:1}}
 html body [hidden][hidden]{display:none}
 @media(prefers-reduced-motion:reduce){html body *,html body *::after,html body *::before{animation:none;transition:none;scroll-behavior:auto}}
 .reader-header{height:auto;min-height:3.5rem;flex-wrap:wrap;gap:.25rem;padding:.5rem 1rem}
@@ -1878,3 +1877,11 @@ html:is([data-theme=all-black],[data-theme=midnight-slate],[data-theme=deep-fore
 .book-highlights th:first-child{width:55%}.book-highlights th{font-size:.875rem;color:var(--secondary)}
 .book-highlights blockquote{margin:.25rem 0}
 #quick-actions [hidden]{display:none}
+
+#find-bar[hidden]{display:none}
+.book .row{gap:.5rem;flex-wrap:wrap}.book .row button{min-height:2.5rem;padding-inline:.875rem}
+#study-dialog:has(#pdf-settings:not([hidden])){width:min(28rem,94vw);padding:1.5rem;border-radius:.875rem}
+#pdf-settings{display:grid;gap:.5rem}
+#pdf-settings select{width:100%;min-height:2.5rem;padding-inline:.75rem}
+#pdf-settings label{font-size:.875rem}
+#pdf-settings label:has(input){margin:.25rem 0}

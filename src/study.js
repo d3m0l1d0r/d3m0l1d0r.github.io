@@ -44,7 +44,7 @@ export function studyTools(current) {
   startBackup(notice);
   const actions=new Map();
   function present(group){
-    result.replaceChildren();$("#study-heading").textContent=group;
+    result.replaceChildren();$("#study-heading").textContent=group==="PDF"?"Leitura e aparência":group;
     $("#pdf-settings").hidden=group!=="PDF";$("#file-exports").hidden=group!=="Exportações";
     for(const [name,b] of actions){
       const section=/Exportar|backup/i.test(name)?"Exportações":"PDF";
@@ -121,6 +121,7 @@ export function studyTools(current) {
     for(const n of [...marks].sort((a,b)=>a-b)){const row=document.createElement("li");list.append(row);button(row,"Página "+n,()=>jump(c,n))}
 
   });
+  $("#settings-colors").onclick=()=>{dialog.close();$("#highlights-tab").click()};
   $("#reader-settings").onclick=()=>present("PDF");
   action("Exportar Obsidian", (c) => {
     let text =

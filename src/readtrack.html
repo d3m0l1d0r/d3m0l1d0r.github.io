@@ -866,7 +866,7 @@ ${bTail(a)}`;
         window.refreshReadTrackTheme?.();
       }
       const hdr = () =>
-        `<div><h1 class="ht">${focus ? 'Modo foco' : PT[cur]}</h1></div><div class="row" style="margin:0;justify-content:flex-end"><button data-command aria-label="Buscar ações" title="Buscar ações (Ctrl/Cmd K)">${navIcons.search}</button><button data-nav="set" aria-label="Configurações" title="Configurações">${navIcons.set}</button>${focus ? '<button class="sm" data-act="foc">Sair do foco</button>' : ''}</div>`;
+        `<div><h1 class="ht">${focus ? 'Modo foco' : PT[cur]}</h1></div><div class="row" style="margin:0;justify-content:flex-end">${focus ? '<button class="sm" data-act="foc">Sair do foco</button>' : ''}</div>`;
       const navIcons=/*NAV_ICONS*/{};
       function render() {
         applyTheme();
@@ -879,7 +879,6 @@ ${bTail(a)}`;
               `<a href="#${k}" data-nav="${k}" title="${l}" class="${cur === k || (cur === 'pomo' && k === 'read') || (cur === 'book' && k === 'lib') || (cur === 'artd' && k === 'lib') ? 'on' : ''}">${navIcons[k]}<span class="lb">${l}</span></a>`,
           ).join('');
         $('#hd').innerHTML = hdr();
-        $('#hd .row').insertAdjacentHTML('afterbegin', '<label class="theme-control"><span class="sr-only">Tema da interface</span><select aria-label="Tema da interface" class="theme-select"></select></label>');
         window.refreshReadTrackTheme?.();
         $('#nv .on')?.setAttribute('aria-current','page');
         const p = $('#pg');

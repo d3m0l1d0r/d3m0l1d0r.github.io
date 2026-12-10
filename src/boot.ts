@@ -61,7 +61,7 @@ async function boot() {
   await import("./app.js");
 }
 boot().catch(
-  (e) =>
+  (e) => {document.querySelector("#startup")?.remove();
     (document.querySelector("#reader")!.textContent =
-      "Não foi possível iniciar o armazenamento local: " + e.message),
+      "Não foi possível iniciar o armazenamento local: " + e.message);},
 );

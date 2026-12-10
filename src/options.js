@@ -11,10 +11,10 @@ const $ = (s) => document.querySelector(s);
 window.readTrackHighlights = store.load;
 setupCommands(document);
 const frame = $("#rt-frame");
-$("#tracker").showModal();
+const brandReady = new Promise(ok=>setTimeout(ok,matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450));
 
 export const trackerReady = new Promise((resolve) => {
-  frame.addEventListener("load", () => { setupDrawer(frame.contentDocument); setupCommands(frame.contentDocument); resolve(); if(location.hash === "#biblioteca") frame.contentDocument.querySelector('[data-nav="lib"]')?.click(); }, { once: true });
+  frame.addEventListener("load", async () => { await brandReady; $("#tracker").showModal(); $("#startup").remove(); setupDrawer(frame.contentDocument); setupCommands(frame.contentDocument); resolve(); }, { once: true });
   frame.srcdoc = trackHTML.replace('<script src="src/theme.js"></script>',()=>"<script>"+themeScript+"</script>").replace("</head>",()=>"<style>"+styles.split("/* Dashboard components */")[1].split("/* Shared components */")[0]+design+styles.split("/* Shared components */")[1]+"</style></head>").replace("/*NAV_ICONS*/{}",()=>JSON.stringify(APP_ICONS)).replace(
     "</body>",
     () => "<script>" + adapter + "</script></body>",
